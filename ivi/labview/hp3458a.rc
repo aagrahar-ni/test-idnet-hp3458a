@@ -1,0 +1,1023 @@
+library: hp3458a_*.*
+
+class: "hp3458a"
+implements: ivi, ividmm, iviResourceMgr
+attribute: "Range Check"
+	"Inherent IVI Settings:User Options:Range Check"
+	bool readwrite local 00100592
+"Specifies whether to validate property values and VI parameters.  If enabled, the instrument driver validates the parameter values that you pass to driver VIs.  Range checking parameters is very useful for debugging.  After you validate your program, you can set this property to FALSE to disable range checking and maximize performance.
+    The default value is TRUE.   Use the hp3458a Initialize With Options VI to override this value.
+    
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Query Instrument Status"
+	"Inherent IVI Settings:User Options:Query Instrument Status"
+	bool readwrite local 00100593
+"Specifies whether the instrument driver queries the instrument status after each operation.  Querying the instrument status is very useful for debugging.  After you validate your program, you can set this property to FALSE to disable status checking and maximize performance
+    The instrument driver can choose to ignore status checking for particular properties regardless of the setting of this property.
+    The default value is TRUE.   Use the hp3458a Initialize With Options VI to override this value.
+    
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Cache"
+	"Inherent IVI Settings:User Options:Cache"
+	bool readwrite local 00100594
+"Specifies whether to cache the value of properties.  When caching is enabled, the instrument driver keeps track of the current instrument settings and avoids sending redundant commands to the instrument.  Thus, you can significantly increase execution speed.
+    The instrument driver can choose always to cache or never to cache particular properties regardless of the setting of this property.
+    The default value is TRUE.   Use the hp3458a Initialize With Options VI to override this value.
+    
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Simulate"
+	"Inherent IVI Settings:User Options:Simulate"
+	bool readwrite local 00100595
+"Specifies whether or not to simulate instrument driver I/O operations.  If simulation is enabled, instrument driver VIs perform range checking and Set/Get driver properties, but they do not perform instrument I/O.  For output parameters that represent instrument data, the instrument driver VIs return calculated values.
+    The default value is FALSE.   Use the hp3458a Initialize With Options VI to override this value.
+    
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Record Value Coercions"
+	"Inherent IVI Settings:User Options:Record Value Coercions"
+	bool readwrite local 00100596
+"Specifies whether the IVI engine keeps a list of the value coercions it makes for ViInt32 and ViReal64 properties.  You call hp3458a Get Next Coercion Record to extract and delete the oldest coercion record from the list.
+    The default value is FALSE.   Use the hp3458a Initialize With Options VI to override this value.
+    
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Interchange Check"
+    "Inherent IVI Settings:User Options:Interchange Check"
+	bool readwrite local 001005A5
+"Specifies whether to perform interchangeability checking and log interchangeability warnings when you call hp3458a Read VI, hp3458a Read Multi-Point VI or hp3458a Initiate VI.
+
+The default value is FALSE.
+
+Interchangeability warnings indicate that using your application with a different instrument might cause different behavior.  You call hp3458a Get Next Interchange Warning.vi to extract interchange warnings.  Call hp3458a Clear Interchange Warnings.vi to clear the list of interchangeability warnings without reading them.
+
+Interchangeability checking examines the attributes in a capability group only if you specify a value for at least one attribute within that group.  Interchangeability warnings can occur when an attribute affects the behavior of the instrument and you have not set that attribute, or the attribute has been invalidated since you set it.
+
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Driver Setup"
+    "Inherent IVI Settings:Advanced Session Information:Driver Setup"
+	string readonly local 00100597
+"This property indicates the Driver Setup string that the user specified when initializing the driver.
+
+Some cases exist where the end-user must specify instrument driver options at initialization time.  An example of this is specifying a particular instrument model from among a family of instruments that the driver supports.  This is useful when using simulation.  The end-user can specify driver-specific options through the DriverSetup keyword in the optionsString parameter to the hp3458a Init With Options.vi, or through the IVI Configuration Utility.
+
+If the user does not specify a Driver Setup string, this property returns an empty string.
+"
+attribute: "Description"
+	"Inherent IVI Settings:Driver Identification:Description"
+	string readonly local 00100792
+"A string that contains a brief description of the specific driver
+    "
+attribute: "Driver Prefix"
+	"Inherent IVI Settings:Driver Identification:Driver Prefix"
+	string readonly local 001006BE
+"A string that contains the prefix for the instrument driver.  The name of each user-callable VI in this driver starts with this prefix.
+    "
+attribute: "Driver Vendor"
+	"Inherent IVI Settings:Driver Identification:Driver Vendor"
+	string readonly local 00100791
+"A string that contains the name of the vendor that supplies this driver.
+    "
+attribute: "Major Version"
+	"Obsolete:Inherent IVI Settings:Driver Identification:Major Version"
+	iL readonly local 00100787
+"The major version number of this instrument driver.
+    "
+attribute: "Minor Version"
+	"Obsolete:Inherent IVI Settings:Driver Identification:Minor Version"
+	iL readonly local 00100788
+"The minor version number of this instrument driver.
+    "
+attribute: "Revision"
+	"Inherent IVI Settings:Driver Identification:Revision"
+	string readonly local 001007B7
+"A string that contains additional version information about this instrument driver.
+    "
+attribute: "Class Specification Major Version"
+	"Inherent IVI Settings:Driver Identification:Class Specification Major Version"
+	iL readonly local 00100793
+"The major version number of the class specification with which this driver is compliant.
+    "
+attribute: "Class Specification Minor Version"
+	"Inherent IVI Settings:Driver Identification:Class Specification Minor Version"
+	iL readonly local 00100794
+"The minor version number of the class specification with which this driver is compliant.
+    "
+attribute: "Supported Instrument Models"
+	"Inherent IVI Settings:Driver Capabilities:Supported Instrument Models"
+	string readonly local 001006D7
+"Contains a model code of the instrument. For drivers that support more than one device, this property contains a comma-separated list of supported instrument models.
+    "
+attribute: "Class Group Capabilities"
+	"Inherent IVI Settings:Driver Capabilities:Class Group Capabilities"
+	string readonly local 00100721
+"A string that contains a comma-separated list of class-extention groups that this driver implements.
+    "
+attribute: "Number of Channels"
+	"Inherent IVI Settings:Driver Capabilities:Number of Channels"
+	iL readonly local 0010065B
+"Indicates the number of channels that the specific instrument driver supports.  
+    For each property for which the IVI_VAL_MULTI_CHANNEL flag property is set, the IVI engine maintains a separate cache value for each channel.
+    "
+attribute: "Manufacturer"
+	"Inherent IVI Settings:Instrument Identification:Manufacturer"
+	string readonly local 0010078F
+"A string that contains the name of the instrument manufacturer you are currently using.
+    "
+attribute: "Model"
+	"Inherent IVI Settings:Instrument Identification:Model"
+	string readonly local 00100790
+"A string that contains the model number or name of the instrument that you are currently using.
+    "
+attribute: "Firmware Revision"
+	"Inherent IVI Settings:Instrument Identification:Firmware Revision"
+	string readonly local 0010078E
+"A string that contains the firmware revision information for the instrument you are currently using.
+    "
+attribute: "Logical Name"
+	"Inherent IVI Settings:Advanced Session Information:Logical Name"
+	string readonly local 001006C1
+"A string containing the logical name you specified when opening the current IVI session.
+     You may pass a logical name to the hp3458a Initialize or hp3458a Initialize With Options VIs.  The IVI Configuration utility must contain an entry for the logical name.  The logical name entry refers to a virtual instrument section in the IVI Configuration file.  The virtual instrument section specifies a physical device and initial user options.
+    "
+attribute: "Resource Descriptor"
+	"Inherent IVI Settings:Advanced Session Information:Resource Descriptor"
+	string readonly local 001006C0
+"Indicates the resource descriptor the driver uses to identify the physical device.
+    If you initialize the driver with a logical name, this property contains the resource descriptor that corresponds to the entry in the IVI Configuration utility.  
+    If you initialize the instrument driver with the resource descriptor, this property contains that value.
+    "
+attribute: "Function"
+	"Basic Operation:Function"
+	iL enum { HP3458A_VAL_DC_VOLTS=1, HP3458A_VAL_AC_VOLTS=2, HP3458A_VAL_DC_CURRENT=3, HP3458A_VAL_AC_CURRENT=4, HP3458A_VAL_2_WIRE_RES=5, HP3458A_VAL_4_WIRE_RES=101, HP3458A_VAL_AC_PLUS_DC_VOLTS=106, HP3458A_VAL_AC_PLUS_DC_CURRENT=107, HP3458A_VAL_FREQ=104, HP3458A_VAL_PERIOD=105, HP3458A_VAL_AC_VOLTS_RNDM=1001, HP3458A_VAL_AC_PLUS_DC_VOLTS_RNDM=1003, HP3458A_VAL_AC_VOLTS_SYNC=1002, HP3458A_VAL_AC_PLUS_DC_VOLTS_SYNC=1004, HP3458A_VAL_AC_CPL_DIRECT=1005, HP3458A_VAL_DC_CPL_DIRECT=1006, HP3458A_VAL_AC_CPL_SUB=1007, HP3458A_VAL_DC_CPL_SUB=1008} readwrite local 001312D1
+"Specifies the measurement function.
+
+HP3458A_VAL_DC_VOLTS 1
+DC Volts
+
+HP3458A_VAL_AC_VOLTS 2
+AC Volts (analog RMS conversion)
+
+HP3458A_VAL_DC_CURRENT 3
+DC Current
+
+HP3458A_VAL_AC_CURRENT 4
+AC Current
+
+HP3458A_VAL_2_WIRE_RES 5
+2 Wire Resistance
+
+HP3458A_VAL_4_WIRE_RES 101
+4 Wire Resistance
+
+HP3458A_VAL_AC_PLUS_DC_VOLTS 106
+AC + DC Volts (analog RMS conversion)
+
+HP3458A_VAL_AC_PLUS_DC_CURRENT 107
+AC + DC Current
+
+HP3458A_VAL_FREQ 104
+Frequency.  Use the hp3458a>>Frequency Measurements>>Frequency source  property to specify the type of signal to be used as the input signal.
+
+HP3458A_VAL_PERIOD 105
+Period.  Use the hp3458a>>Frequency Measurements>>Frequency source  property to specify the type of signal to be used as the input signal.
+
+HP3458A_VAL_AC_VOLTS_RNDM 1001
+AC Volts (random sampling conversion)
+
+HP3458A_VAL_AC_PLUS_DC_VOLTS_RNDM 1003
+AC + DC Volts (random sampling conversion)
+
+HP3458A_VAL_AC_VOLTS_SYNC 1002
+AC Volts (synchronous sampling conversion)
+
+HP3458A_VAL_AC_PLUS_DC_VOLTS_SYNC 1004
+AC + DC Volts (synchronous sampling conversion)
+
+HP3458A_VAL_AC_CPL_DIRECT 1005
+AC coupled direct sampling.  This function measures only the AC component of the input waveform.
+
+HP3458A_VAL_DC_CPL_DIRECT 1006
+DC coupled direct sampling.  This function measures the AC and DC components of the input waveform.
+
+HP3458A_VAL_AC_CPL_SUB 1007
+AC coupled sub-sampling.  This function measures only the AC component of the input waveform.
+
+HP3458A_VAL_DC_CPL_SUB 1008
+DC coupled sub-sampling.  This function measures the AC and DC components of the input waveform."
+attribute: "Range"
+	"Basic Operation:Range"
+	fD readwrite local 001312D2
+"Specifies the measurement range.  You use positive values to represent the absolute value of the maximum expected measurement.  The value is in units appropriate for the current value of the hp3458a>>Basic Operation>>Function property.  For example, when you set the hp3458a>>Basic Operation>>Function property to HP3458A_VAL_DC_VOLTS, the units are volts.  For example, setting this property to 10.0 configures the DMM to measure DC voltages from -10.0 to +10.0 volts.
+
+Negative values are reserved for controlling the DMM's auto-ranging capability.
+- HP3458A_VAL_AUTO_RANGE_ON (-1.0) - Configures the DMM to calculate the range before each measurement automatically.
+- HP3458A_VAL_AUTO_RANGE_OFF (-2.0) - Disables auto-ranging.  The DMM sets the range to the value it most recently calculated.
+- HP3458A_VAL_AUTO_RANGE_ONCE (-3.0) - Configures the DMM to calculate the range before the next measurement.  The DMM uses this range value for all subsequent measurements.
+    
+Valid Manual Range:  The valid manual range depends on the measurement function you select with the hp3458a>>Basic Operation>>Function property:
+DC Volts: 0.1 to 1000.0 volts
+AC Volts: 0.01 to 1000.0 volts
+DC Current: 0.0000001 to 1.0 amperes
+AC Current: 0.0001 to 1.0 amperes
+2-Wire Resistance: 10.0 to 1.0E9 ohms
+4-Wire Resistance: 10.0 to 1.0E9 ohms
+AC plus DC Volts: 0.01 to 1000.0 volts
+AC plus DC Current: 0.0001 to 1.0 amperes
+Frequency: ** See Notes (1) below
+Period: ** See Notes (1) below
+AC Volts (Random): 0.01 to 1000.0 volts
+AC Volts (Sync): 0.01 to 1000.0 volts
+AC plus DC Volts (Random): 0.01 to 1000.0 volts
+AC plus DC Volts (Sync): 0.01 to 1000.0 volts
+AC Coupled Direct-Sampling: 0.01 to 1000.0 volts
+DC Coupled Direct-Sampling: 0.01 to 1000.0 volts
+AC Coupled Sub-Sampling: 0.01 to 1000.0 volts
+DC Coupled Sub-Sampling: 0.01 to 1000.0 volts
+
+Notes:
+
+(1) The value you pass in is coerced to the lowest multiple of 10 value that can handle the specified value.  For example if you pass in the value 15.0, it is coerced to 100.0.
+
+(2) For the Frequency and Period measurement functions, this property determines the voltage or current threshold.  The valid manual range depends on the frequency source you are set to.  The frequency source is specified by the hp3458a>>Frequency Measurements>>Frequency source  property.  For example, if the frequency source is set to AC Volts, the valid manual range is the same as the AC Volts measurement function's.
+
+(3) The AC Coupled Direct-Sampling, DC Coupled Direct-Sampling, AC Coupled Sub-Sampling, and DC Coupled Sub-Sampling measurement functions do not support HP3458A_VAL_AUTO_RANGE_ONCE, HP3458A_VAL_AUTO_RANGE_OFF, or HP3458A_VAL_AUTO_RANGE_ON. 
+
+(4) Setting this parameter to HP3458A_VAL_AUTO_RANGE_ONCE configures the DMM to auto-range once, turn auto-range off, and then remain at the current maximum range.
+
+(5) Setting this parameter to HP3458A_VAL_AUTO_RANGE_OFF configures the DMM to stop auto-ranging and keep the range fixed at the current maximum range.  
+
+(6) After you set this property to HP3458A_VAL_AUTO_RANGE_OFF or HP3458A_VAL_AUTO_RANGE_ONCE, further queries of this property return the actual range.  When you set this property to HP3458A_VAL_AUTO_RANGE_ON, you can obtain the actual range the DMM is currently using by getting the value of the hp3458a>>Configuration Information>>Auto Range Value property.
+"
+attribute: "Resolution"
+	"Basic Operation:Resolution"
+	fD enum { 100000=1.000000E+5, 10000=1.000000E+4, 1000=1.000000E+3, 100=1.000000E+2, 10=1.000000E+1, 1=1.000000E+0, .1=1.000000E-1, .01=1.000000E-2, .001=1.000000E-3, .0001=1.000000E-4, .00001=1.000000E-5, .000001=1.000000E-6, .0000001=1.000000E-7, .00000001=1.000000E-8} readwrite local 001312D8
+"Specifies the  measurement resolution in absolute units. 
+
+Setting this parameter to lower values increases the measurement accuracy.  Setting this parameter to higher values increases the measurement speed.      
+
+The valid range depends on the current measurement function and the current measurement range that you select with the hp3458a>>Basic Operation>>Function and the hp3458a>>Basic Operation>>Range properties. 
+
+100000 100000
+
+10000 10000
+
+1000 1000
+
+100 100
+
+10 10
+
+1 1
+
+.1 0.1
+
+.01 0.01
+
+.001 0.001
+
+.0001 0.0001
+
+.00001 1e-005
+
+.000001 1e-006
+
+.0000001 1e-007
+
+.00000001 1e-008"
+attribute: "Trigger Source"
+	"Trigger:Trigger Source"
+	iL enum { HP3458A_VAL_IMMEDIATE=1, HP3458A_VAL_EXTERNAL=2, HP3458A_VAL_LEVEL=1001, HP3458A_VAL_LINE=1002} readwrite local 001312D4
+"Specifies the trigger source.  After you call either the hp3458a Read or the hp3458a Initiate VI, the DMM waits for the trigger you specify with this property.  After it receives the trigger, the DMM waits the length of time you specify with the hp3458a>>Trigger>>Trigger Delay property.  The DMM then takes a measurement.  When you set this property to HP3458A_VAL_LEVEL the DMM waits for the input voltage to cross the specified value in hp3458a>>Trigger>>Level Trigger>>Level trigger voltage with the slope specified in hp3458a>>Trigger>>Level Trigger>>Level Trigger Slope.  When you set this property to HP3458A_VAL_LINE the DMM triggers when the power line voltage crosses zero volts.
+
+HP3458A_VAL_IMMEDIATE 1
+The DMM does not wait for a trigger of any kind.
+
+HP3458A_VAL_EXTERNAL 2
+The DMM waits for a trigger on the external trigger input.
+
+HP3458A_VAL_LEVEL 1001
+The DMM waits for the input voltage to cross a specified value with a specified slope.
+
+HP3458A_VAL_LINE 1002
+The DMM waits until the power line voltage crosses zero volts."
+attribute: "Trigger Delay"
+	"Trigger:Trigger Delay"
+	fD readwrite local 001312D5
+"Specifies length of time the DMM waits after it receives the trigger and before it takes a measurement.  
+
+Valid Range:  10.0E-6 to 6000.0 seconds
+"
+attribute: "Trigger Slope"
+	"Trigger:Trigger Slope"
+	iL enum { HP3458A_VAL_NEG=1} readwrite local 0013141E
+"Specifies the polarity of the external trigger signal.  This property can only be set to HP3458A_VAL_NEG.
+
+HP3458A_VAL_NEG 1
+Negative slope"
+attribute: "Level trigger voltage"
+	"Trigger:Level Trigger:Level trigger voltage"
+	fD readwrite local 00118C3D
+"Specifies the Level trigger voltage as a percentage of the present range.  The valid range for this property is -500% to +500% in 5% steps for direct-sampling or sub-sampling; or -120% to +120% in 1% steps for DC voltage.
+"
+attribute: "Level Trigger Slope"
+	"Trigger:Level Trigger:Level Trigger Slope"
+	iL enum { HP3458A_VAL_NEG=1, HP3458A_VAL_POS=0} readwrite local 00118C3C
+"Specifies whether to trigger the DMM on a positive or negative slope when using Level triggering.
+
+HP3458A_VAL_NEG 1
+Trigger DMM on a negative slope
+
+HP3458A_VAL_POS 0
+Trigger DMM on a positive slope"
+attribute: "Level trigger coupling "
+	"Trigger:Level Trigger:Level trigger coupling "
+	iL enum { HP3458A_VAL_DC=1, HP3458A_VAL_AC=2} readwrite local 00118C3E
+"Specifies the coupling of the signal being sent to the level detection circuitry used for the Level trigger source or the Level sample trigger.
+
+HP3458A_VAL_DC 1
+DC-coupled input to level-detection circuitry.
+
+HP3458A_VAL_AC 2
+AC-coupled input to level-detection circuitry."
+attribute: "Level Filter Enable "
+	"Trigger:Level Trigger:Level Filter Enable "
+	bool readwrite local 00118C3B
+"Specifies whether to enable the level filter function.  When enabled, the level filter function connects a single pole low-pass filter circuit to the input of the level-detection circuitry.  The low-pass prevents high frequency components from causing false triggers.
+
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "External Out Polarity "
+	"Trigger:External Trigger:External Out Polarity "
+	iL enum { HP3458A_VAL_NEG=1, HP3458A_VAL_POS=0} readwrite local 00118C3A
+"Specifies the polarity (slope) of the Ext Out signal.
+
+HP3458A_VAL_NEG 1
+Generate a low-going TTL signal.
+
+HP3458A_VAL_POS 0
+Generate a high-going TTL signal."
+attribute: "External Out Event "
+	"Trigger:External Trigger:External Out Event "
+	iL enum { HP3458A_VAL_NONE=-1, HP3458A_VAL_INPUT_COMPLETE=101, HP3458A_VAL_PULSE_ONCE=102, HP3458A_VAL_APERTURE_WAVEFORM=103, HP3458A_VAL_BURST_COMPLETE=104, HP3458A_VAL_SRQ_OCCURRED=105, HP3458A_VAL_MEAS_COMPLETE=106} readwrite local 00118C39
+"Specifies the event that will generate a signal on the rear panel Ext Out connector.  Use the property hp3458a>>Trigger>>External Trigger>>External Out Polarity  to specify the polarity of the signal.
+
+HP3458A_VAL_NONE -1
+Disable the Ext Out connector.
+
+HP3458A_VAL_INPUT_COMPLETE 101
+Generate signal on input complete.  A 1 us pulse is generated after A/D converter has integrated each reading or, for direct-sampling or sub-sampling measurement functions, after the track and hold has acquired the input signal.
+
+HP3458A_VAL_PULSE_ONCE 102
+Generate a 1 us pulse immediately and then set the external output to none.
+
+HP3458A_VAL_APERTURE_WAVEFORM 103
+Generate signal on aperture waveform.  A level indicating when the A/D converter is making a measurement.
+
+HP3458A_VAL_BURST_COMPLETE 104
+Generate signal on burst complete.  A 1 us pulse is generated following a group of readings.
+
+HP3458A_VAL_SRQ_OCCURRED 105
+Generate signal on status event occurring.  A 1 us pulse is generated whenever a status register event occurs that has been enabled to assert the GPIB SRQ.
+
+HP3458A_VAL_MEAS_COMPLETE 106
+Generate signal on measure complete.  A 1 us pulse is generated after each reading."
+attribute: "Trigger Buffer Enable"
+	"Trigger:External Trigger:Trigger Buffer Enable"
+	bool readwrite local 00118C36
+"Specifies whether to enable the external trigger buffer which stores triggers that occur while the DMM is taking a measurement.  Enabling the trigger buffer can correct for a TRIGGER TOO FAST error that can occur when using an external trigger source or an external sample trigger.
+
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Sync source "
+	"Trigger:Sub-Sampling Trigger:Sync source "
+	iL enum { HP3458A_VAL_EXTERNAL=2, HP3458A_VAL_LEVEL=1001} readwrite local 00118C3F
+"For sub-sampling measurement functions, this property allows you to synchronize bursts to an external signal or to a voltage level on the input signal.
+
+For synchronous AC Volts or AC+DC Volts, this property allows you to synchronize sampling to an external signal or to a voltage on the input signal.  Use the hp3458a>>Trigger>>Sub-Sampling Trigger>>Sync mode  property to specify the synchronization mode.
+
+HP3458A_VAL_EXTERNAL 2
+Synchronize with Ext Trig input.
+
+HP3458A_VAL_LEVEL 1001
+Synchronize with voltage level (specified by the hp3458a>>Trigger>>Level Trigger>>Level trigger voltage) on the input signal using the slope (specified by the hp3458a>>Trigger>>Level Trigger>>Level Trigger Slope).  
+
+For the synchronous AC Volts and AC+DC Volts, the level trigger voltage and the slope are determined automatically and cannot be specified."
+attribute: "Sync mode "
+	"Trigger:Sub-Sampling Trigger:Sync mode "
+	iL enum { HP3458A_VAL_SYNC_AUTO=1, HP3458A_VAL_SYNC_HOLD=4} readwrite local 00118C40
+"For synchronous AC Volts and AC+DC Volts, this property specifies the synchronization mode.  The synchronization mode can prevent the measurement method from changing to random should level triggering not occur within certain time limits.  Use the hp3458a>>Trigger>>Sub-Sampling Trigger>>Sync source  property to specify the synchronization source.
+
+The time limit is determined by the bandwidth specified in the hp3458a>>AC Measurements>>AC Minimum Frequency and the hp3458a>>AC Measurements>>AC Maximum Frequency properties.
+
+HP3458A_VAL_SYNC_AUTO 1
+For synchronous AC Volts or AC+DC Volts measurement functions using the level trigger source, if the input signal is removed during a reading and does not return within a certain amount of time, the measurement method changes to random so that the reading can be completed.  After the reading, the measurement method returns to synchronous.
+
+HP3458A_VAL_SYNC_HOLD 4
+For synchronous AC Volts or AC+DC Volts measurement functions using the level trigger source, the measurement method will not automatically change from synchronous to random when the input signal is removed."
+attribute: "Sweep Interval"
+	"Trigger:Sub-Sampling Trigger:Sweep Interval"
+	fD readwrite local 00118C4E
+"Specifies the spacing of samples in the reconstructed waveform for sub-sampling measurement functions.  This property can only be accessed when hp3458a>>Basic Operation>>Function is set to HP3458A_VAL_AC_CPL_SUB or HP3458A_VAL_DC_CPL_SUB.
+
+Valid Range: 10.0E-9 to 6000.0 seconds
+"
+attribute: "Sweep Count"
+	"Trigger:Sub-Sampling Trigger:Sweep Count"
+	iL readwrite local 00118C4D
+"Specifies the number of samples taken for sub-sampling measurement functions.  This property can only be accessed when hp3458a>>Basic Operation>>Function is set to HP3458A_VAL_AC_CPL_SUB or HP3458A_VAL_DC_CPL_SUB.
+
+Valid Range: 1 to 2560
+
+Notes:
+
+(1) If you have the Extended Reading Memory option installed, then the valid range is then increased to 1 - 18944.
+"
+attribute: "Fixed Input Impedance Enable"
+	"DC  Measurements:Fixed Input Impedance Enable"
+	bool readwrite local 00118C33
+"Enabled or disables fixed input resistance for the DC Volts measurement function.
+
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "AC Minimum Frequency"
+	"AC Measurements:AC Minimum Frequency"
+	fD readwrite local 001312D6
+"Specifies the minimum frequency component of the input signal for AC measurements. The value of this property affects instrument behavior only when you set the hp3458a>>Basic Operation>>Function property to an AC measurement.
+
+This parameter affects the DMM only when you set hp3458a>>Basic Operation>>Function to AC Volts, AC Current, AC plus DC Volts, AC plus DC Current, Frequency, or Period measurement function.
+
+Valid Ranges:  Depends on selected AC measurement function.
+AC Volts (Analog): 10.0 - 2.0E6 Hz
+AC Volts (Sync): 1.0 - 10.0E6 Hz
+AC Volts (Random): 20.0 - 10.0E6 Hz 
+AC plus DC Volts (Analog): 10.0 - 2.0E6 Hz
+AC plus DC Volts (Sync): 1.0 - 10.0E6 Hz
+AC plus DC Volts (Random): 20.0 - 10.0E6 Hz 
+AC Current: 10.0 - 100.0E3 Hz
+AC plus DC Current: 10.0 - 100.0E3 Hz
+Frequency: 1.0 - 10.0E6 Hz ** See Notes (1)
+Period: 1.0 - 10.0E6 Hz ** See Notes (1)
+
+Notes:
+
+(1) For the Frequency and Period measurement functions, the valid range maximum depends on the frequency source you are set to.  The frequency source is specified by the hp3458a>>Frequency Measurements>>Frequency source  property.  If the frequency source is set to AC Current or AC plus DC Current, the valid range is reduce to 1.0 to 100.0E3 Hz.
+"
+attribute: "AC Maximum Frequency"
+	"AC Measurements:AC Maximum Frequency"
+	fD readwrite local 001312D7
+"Specifies the maximum frequency component of the input signal for AC measurements. The value of this property affects instrument behavior only when you set the hp3458a>>Basic Operation>>Function property to an AC measurement.
+    
+This parameter affects the DMM only when you set the Measurement Function parameter to AC Volts, AC Current, AC plus DC Volts, AC plus DC Current, Frequency, or Period measurement function.
+
+Valid Ranges:  Depends on selected AC measurement function.
+AC Volts (Analog): 10.0 - 2.0E6 Hz
+AC Volts (Sync): 1.0  - 10.0E6 Hz
+AC Volts (Random): 20.0 - 10.0E6 Hz 
+AC plus DC Volts (Analog): 10.0 - 2.0E6 Hz
+AC plus DC Volts (Sync): 1.0 - 10.0E6 Hz
+AC plus DC Volts (Random): 20.0 - 10.0E6 Hz 
+AC Current: 10.0 - 100.0E3 Hz
+AC plus DC Current: 10.0 - 100.0E3 Hz
+Frequency: 1.0 - 10.0E6 Hz ** See Notes (1)
+Period: 1.0 - 10.0E6 Hz ** See Notes (1)
+
+Notes:
+
+(1) For the Frequency and Period measurement functions, the valid range maximum depends on the frequency source you are set to.  The frequency source is specified by the hp3458a>>Frequency Measurements>>Frequency source  property.  If the frequency source is set to AC Current or AC plus DC Current, the valid range is reduce to 1.0 to 100.0E3 Hz.
+"
+attribute: "Offset Compensated Ohms Enable"
+	"Resistance Measurements:Offset Compensated Ohms Enable"
+	bool readwrite local 00118C34
+"Specifies whether to enable the offset compensation ohms function.  With the offset compensation enabled, the DMM measures the external offset voltage (with the ohms current source shut off) before each resistance reading and subtracts the offset from the following readings.  This prevents the offset voltage from affecting the resistance reading but doubles the time required per reading.
+
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Frequency Voltage Range"
+	"Frequency Measurements:Frequency Voltage Range"
+	fD readwrite local 00131335
+"The expected maximum value of the input signal for frequency and period measurements in volts RMS."
+attribute: "Frequency source "
+	"Frequency Measurements:Frequency source "
+	iL enum { HP3458A_VAL_AC_VOLTS=2, HP3458A_VAL_AC_PLUS_DC_VOLTS=106, HP3458A_VAL_AC_CURRENT=4, HP3458A_VAL_AC_PLUS_DC_CURRENT=107} readwrite local 00118C32
+"Specifies the type of signal to be used as the input signal for frequency or period measurement functions.  This property affects the DMM's functionality only when the hp3458a>>Basic Operation>>Function is set to HP3458A_VAL_FREQ or HP3458A_VAL_PERIOD.
+
+HP3458A_VAL_AC_VOLTS 2
+AC volts
+
+HP3458A_VAL_AC_PLUS_DC_VOLTS 106
+AC plus DC volts
+
+HP3458A_VAL_AC_CURRENT 4
+AC current
+
+HP3458A_VAL_AC_PLUS_DC_CURRENT 107
+AC plus DC current"
+attribute: "Trigger Count"
+	"Multi-Point Acquisition:Trigger Count"
+	iL readwrite local 00131400
+"Specifies the number of triggers the DMM accepts before it returns to the idle state.
+    
+Valid Range:  1 - "
+attribute: "Sample Count"
+	"Multi-Point Acquisition:Sample Count"
+	iL readwrite local 001313FD
+"Specifies the number of measurements the DMM takes each time it receives a trigger.
+    
+    Valid Range:  1 - 16777215
+    "
+attribute: "Sample Trigger"
+	"Multi-Point Acquisition:Sample Trigger"
+	iL enum { HP3458A_VAL_IMMEDIATE=1, HP3458A_VAL_EXTERNAL=2, HP3458A_VAL_INTERVAL=10, HP3458A_VAL_LEVEL=1001, HP3458A_VAL_LINE=1002} readwrite local 001313FE
+"Specifies the sample trigger source. This property affects instrument operation only when the hp3458a>>Multi-Point Acquisition>>Sample Count property is greater than 1.
+When the DMM takes a measurement and the hp3458a>>Multi-Point Acquisition>>Sample Count property is greater than 1, the DMM does not take the next measurement until the event you specify with this property occurs.
+    When you set this property to HP3458A_VAL_IMMEDIATE, the DMM does not wait for a trigger of any kind between measurements.  When you set this property to HP3458A_VAL_EXTERNAL, the DMM waits for a trigger on the external trigger input before it takes the next measurement.    When you set this property to HP3458A_VAL_INTERVAL, the DMM waits the length of time you specify with the hp3458a>>Multi-Point Acquisition>>Sample Interval property before it takes the next measurement.  When you set this property to HP3458A_VAL_LEVEL the DMM waits for the input voltage to cross the specified value in hp3458a>>Trigger>>Level Trigger>>Level trigger voltage with the slope specified in hp3458a>>Trigger>>Level Trigger>>Level Trigger Slope.  When you set this property to HP3458A_VAL_LINE the DMM triggers when the power line voltage crosses zero volts.
+    
+HP3458A_VAL_IMMEDIATE 1
+The DMM does not wait for a trigger of any kind between measurements.
+
+HP3458A_VAL_EXTERNAL 2
+
+HP3458A_VAL_INTERVAL 10
+The DMM waits between measurements for the length of time you specify with the hp3458a>>Multi-Point Acquisition>>Sample Interval property.
+
+HP3458A_VAL_LEVEL 1001
+
+HP3458A_VAL_LINE 1002"
+attribute: "Sample Interval"
+	"Multi-Point Acquisition:Sample Interval"
+	fD readwrite local 001313FF
+"Specifies the interval between samples in seconds. This property affects instrument operation only when the hp3458a>>Multi-Point Acquisition>>Sample Count property is greater than 1 and the hp3458a>>Multi-Point Acquisition>>Sample Trigger property is set to HP3458A_VAL_INTERVAL.  In this case, the DMM waits between measurements for the length the time you specify with this property.
+    
+   
+    Valid Range:  1e-9 - 6e3 seconds
+    "
+attribute: "Meas Complete Destination"
+	"Multi-Point Acquisition:Meas Complete Destination"
+	iL enum { HP3458A_VAL_NONE=-1, HP3458A_VAL_EXTERNAL=2} readwrite local 00131401
+"After each measurement, the DMM generates a measurement-complete signal.  This properties specifies the destination of the measurement-complete signal.  This signal is commonly referred to as Voltmeter Complete.
+    
+Notes:
+
+(1) This property works by calling the hp3458a>>Trigger>>External Trigger>>External Out Event property.  See that property for more information.
+
+HP3458A_VAL_NONE -1
+The DMM does not send the measurement-complete signal.
+
+HP3458A_VAL_EXTERNAL 2
+The DMM sends the measurement-complete signal on the external trigger line."
+attribute: "Auto Zero"
+	"Measurement Operation Options:Auto Zero"
+	iL enum { HP3458A_VAL_AUTO_ZERO_OFF=0, HP3458A_VAL_AUTO_ZERO_ON=1, HP3458A_VAL_AUTO_ZERO_ONCE=2} readwrite local 0013141C
+"Specifies the auto-zero mode.  In general, the auto-zero capability of a DMM normalizes all measurements based on a Zero Reading.  When auto-zeroing is enabled, the DMM internally disconnects the input signal and takes a Zero Reading.  The DMM then subtracts the Zero Reading from the measurement.  This prevents offset voltages present in the DMM's input circuitry from affecting measurement accuracy.
+
+Notes:
+
+(1) Auto Zero cannot be disabled for DC current measurements.
+
+HP3458A_VAL_AUTO_ZERO_OFF 0
+Zero measurement is updated once, and updated after every function, range, aperture time, or resolution change.  This value and HP3458A_VAL_AUTO_ZERO_ONCE do the same thing.
+
+HP3458A_VAL_AUTO_ZERO_ON 1
+Zero measurement is updated after every measurement.
+
+HP3458A_VAL_AUTO_ZERO_ONCE 2
+Zero measurement is updated once, then it is done again everytime after a function, range, aperture time, or resolution change.  This value and HP3458A_VAL_AUTO_ZERO_OFF do the same thing."
+attribute: "Powerline Frequency"
+	"Measurement Operation Options:Powerline Frequency"
+	fD readwrite local 0013141D
+"Specifies the powerline frequency in hertz.  This specifies the A/D converter's reference frequency.
+
+Valid Range: 45.0 to 65.0; 360.0 to 440.0 Hz
+
+Notes:
+
+(1) You can also pass in the constant value HP3458A_VAL_LINE_FREQ.  This value instructs the DMM to measure the line frequency and set the reference frequency to the measured value.
+
+(2) When you pass in a value in the range of 360.0 to 440.0, the DMM divides the value by 8.  For example, if you specify 400.0, the DMM sets the reference frequency to 400.0/8 = 50.0 Hz.
+"
+attribute: "Ratio Enable"
+	"Measurement Operation Options:Ratio Enable"
+	bool readwrite local 00118C35
+"Specifies whether to enable the ratio function.  The ratio function instructs the DMM to measure a DC reference voltage applied to the Sense terminals and a signal voltage applied to the Input terminals.  The reading is then computed as Signal/DC-Reference.
+
+TRUE 1
+True
+
+FALSE 0
+False"
+attribute: "Real-Time Math Operation A"
+	"Measurement Operation Options:Math Operations:Real-Time Math Operation A"
+	iL enum { HP3458A_VAL_MATH_OFF=0, HP3458A_VAL_MATH_CONT=1, HP3458A_VAL_MATH_CTHRM=2, HP3458A_VAL_MATH_DB=3, HP3458A_VAL_MATH_DBM=4, HP3458A_VAL_MATH_FILTER=5, HP3458A_VAL_MATH_FTHRM=6, HP3458A_VAL_MATH_NULL=7, HP3458A_VAL_MATH_PERCENT=8, HP3458A_VAL_MATH_PFAIL=9, HP3458A_VAL_MATH_RMS=10, HP3458A_VAL_MATH_SCALE=11, HP3458A_VAL_MATH_STAT=12, HP3458A_VAL_MATH_CTHRM2K=13, HP3458A_VAL_MATH_CTHRM10K=14, HP3458A_VAL_MATH_FTHRM2K=15, HP3458A_VAL_MATH_FTHRM10K=16, HP3458A_VAL_MATH_CRTD85=17, HP3458A_VAL_MATH_CRTD92=18, HP3458A_VAL_MATH_FRTD85=19, HP3458A_VAL_MATH_FRTD92=20} readwrite local 00118C41
+"Specifies the first real time math operation.  The FILTER, RMS, STAT, or PFAIL math operations are performed on all subsequent readings.  However, whenever the multimeter's configuration is changed, the previous math results are erased and the operation starts over on the new readings.  All other math operations stays enabled until you disable or change math operation, or enable post-process math operations.
+
+When two real-time math operations are enabled, Math A is performed on the reading first.  Next Math B is performed on the result of Math A.
+
+HP3458A_VAL_MATH_OFF 0
+Disable math operation
+
+HP3458A_VAL_MATH_CONT 1
+Enable previous math operation
+
+HP3458A_VAL_MATH_CTHRM 2
+Temperature (celsius) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_DB 3
+20*log(reading/REF register).  The dB REF register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_DBM 4
+10*log(reading^2/RES register/1mW).  The dBm RES register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_FILTER 5
+Output of exponentially weighted digital low-pass filter
+
+HP3458A_VAL_MATH_FTHRM 6
+Temperature (fahrenheit) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_NULL 7
+Selects the NULL math operation.  The NULL operation subtracts a value from each reading (following the first reading).  After you select the NULL operation, the first reading made 9real-time) or the first reading taken from memory (post-process) is stored in the OFFSET register.  If you do not want the first reading to be the null offset, you can select another value with the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register OFFSET property.
+
+HP3458A_VAL_MATH_PERCENT 8
+((reading-PERC register/PERC register)*100.  The percent PERC register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register PERC.
+
+HP3458A_VAL_MATH_PFAIL 9
+Reading vs. the MAX and MIN registers.  The MAX and MIN registers are specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MAX and the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MIN properties respectively.
+
+HP3458A_VAL_MATH_RMS 10
+Square the reading, apply filter operation, take square root.
+
+HP3458A_VAL_MATH_SCALE 11
+(reading-OFFSET register)/SCALE register.  The SCALE register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math SCALE register property.
+
+HP3458A_VAL_MATH_STAT 12
+Performs statistical calculations on the present set of readings and stores the results.  The results can be retrieved using the hp3458a FetchStats VI.
+
+HP3458A_VAL_MATH_CTHRM2K 13
+Temperature (celsius) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_CTHRM10K 14
+Temperature (celsius) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM2K 15
+Temperature (fahrenheit) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM10K 16
+Temperature (fahrenheit) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_CRTD85 17
+Temperature (celsius) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_CRTD92 18
+Temperature (celsius) of a 100ohm RTD with alpha of .003916
+
+HP3458A_VAL_MATH_FRTD85 19
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_FRTD92 20
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .003916"
+attribute: "Real-Time Math Operation B"
+	"Measurement Operation Options:Math Operations:Real-Time Math Operation B"
+	iL enum { HP3458A_VAL_MATH_OFF=0, HP3458A_VAL_MATH_CONT=1, HP3458A_VAL_MATH_CTHRM=2, HP3458A_VAL_MATH_DB=3, HP3458A_VAL_MATH_DBM=4, HP3458A_VAL_MATH_FILTER=5, HP3458A_VAL_MATH_FTHRM=6, HP3458A_VAL_MATH_NULL=7, HP3458A_VAL_MATH_PERCENT=8, HP3458A_VAL_MATH_PFAIL=9, HP3458A_VAL_MATH_RMS=10, HP3458A_VAL_MATH_SCALE=11, HP3458A_VAL_MATH_STAT=12, HP3458A_VAL_MATH_CTHRM2K=13, HP3458A_VAL_MATH_CTHRM10K=14, HP3458A_VAL_MATH_FTHRM2K=15, HP3458A_VAL_MATH_FTHRM10K=16, HP3458A_VAL_MATH_CRTD85=17, HP3458A_VAL_MATH_CRTD92=18, HP3458A_VAL_MATH_FRTD85=19, HP3458A_VAL_MATH_FRTD92=20} readwrite local 00118C42
+"Specifies the second real time math operation.  The FILTER, RMS, STAT, or PFAIL math operations are performed on all subsequent readings.  However, whenever the multimeter's configuration is changed, the previous math results are erased and the operation starts over on the new readings.  All other math operations stays enabled until you disable or change math operation, or enable post-process math operations.
+
+When two real-time math operations are enabled, Math A is performed on the reading first.  Next Math B is performed on the result of Math A.
+
+HP3458A_VAL_MATH_OFF 0
+Disable math operation
+
+HP3458A_VAL_MATH_CONT 1
+Enable previous math operation
+
+HP3458A_VAL_MATH_CTHRM 2
+Temperature (celsius) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_DB 3
+20*log(reading/REF register).  The dB REF register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_DBM 4
+10*log(reading^2/RES register/1mW).  The dBm RES register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_FILTER 5
+Output of exponentially weighted digital low-pass filter
+
+HP3458A_VAL_MATH_FTHRM 6
+Temperature (fahrenheit) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_NULL 7
+Selects the NULL math operation.  The NULL operation subtracts a value from each reading (following the first reading).  After you select the NULL operation, the first reading made 9real-time) or the first reading taken from memory (post-process) is stored in the OFFSET register.  If you do not want the first reading to be the null offset, you can select another value with the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register OFFSET property.
+
+HP3458A_VAL_MATH_PERCENT 8
+((reading-PERC register/PERC register)*100.  The percent PERC register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register PERC.
+
+HP3458A_VAL_MATH_PFAIL 9
+Reading vs. the MAX and MIN registers.  The MAX and MIN registers are specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MAX and the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MIN properties respectively.
+
+HP3458A_VAL_MATH_RMS 10
+Square the reading, apply filter operation, take square root.
+
+HP3458A_VAL_MATH_SCALE 11
+(reading-OFFSET register)/SCALE register.  The SCALE register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math SCALE register property.
+
+HP3458A_VAL_MATH_STAT 12
+Performs statistical calculations on the present set of readings and stores the results.  The results can be retrieved using the hp3458a FetchStats VI.
+
+HP3458A_VAL_MATH_CTHRM2K 13
+Temperature (celsius) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_CTHRM10K 14
+Temperature (celsius) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM2K 15
+Temperature (fahrenheit) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM10K 16
+Temperature (fahrenheit) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_CRTD85 17
+Temperature (celsius) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_CRTD92 18
+Temperature (celsius) of a 100ohm RTD with alpha of .003916
+
+HP3458A_VAL_MATH_FRTD85 19
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_FRTD92 20
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .003916"
+attribute: "Post-Process Math Operation A"
+	"Measurement Operation Options:Math Operations:Post-Process Math Operation A"
+	iL enum { HP3458A_VAL_MATH_OFF=0, HP3458A_VAL_MATH_CONT=1, HP3458A_VAL_MATH_CTHRM=2, HP3458A_VAL_MATH_DB=3, HP3458A_VAL_MATH_DBM=4, HP3458A_VAL_MATH_FILTER=5, HP3458A_VAL_MATH_FTHRM=6, HP3458A_VAL_MATH_NULL=7, HP3458A_VAL_MATH_PERCENT=8, HP3458A_VAL_MATH_PFAIL=9, HP3458A_VAL_MATH_RMS=10, HP3458A_VAL_MATH_SCALE=11, HP3458A_VAL_MATH_STAT=12, HP3458A_VAL_MATH_CTHRM2K=13, HP3458A_VAL_MATH_CTHRM10K=14, HP3458A_VAL_MATH_FTHRM2K=15, HP3458A_VAL_MATH_FTHRM10K=16, HP3458A_VAL_MATH_CRTD85=17, HP3458A_VAL_MATH_CRTD92=18, HP3458A_VAL_MATH_FRTD85=19, HP3458A_VAL_MATH_FRTD92=20} readwrite local 00118C43
+"Specifies the first post process math operation.  Any enabled post-process math operations except STAT and PFAIL are performed on each reading as it is moved from reading memory to the display or the output buffer.  The readings in memory are not altered by any post-process math operations.  The STAT and PFAIL post-process operations are performed using the readings in memory immediately after being enabled.  It is mandatory that you have readings available in memory before enabling the STAT or PFAIL post-process operation.
+
+An enabled post-process math operation stays enabled until you disable or change math operation, or enable real-time math operations.
+
+When two post-process math operations are enabled, Math A is performed on the reading first.  Next Math B is performed on the result of Math A.
+
+HP3458A_VAL_MATH_OFF 0
+Disable math operation
+
+HP3458A_VAL_MATH_CONT 1
+Enable previous math operation
+
+HP3458A_VAL_MATH_CTHRM 2
+Temperature (celsius) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_DB 3
+20*log(reading/REF register).  The dB REF register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_DBM 4
+10*log(reading^2/RES register/1mW).  The dBm RES register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_FILTER 5
+Output of exponentially weighted digital low-pass filter
+
+HP3458A_VAL_MATH_FTHRM 6
+Temperature (fahrenheit) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_NULL 7
+Selects the NULL math operation.  The NULL operation subtracts a value from each reading (following the first reading).  After you select the NULL operation, the first reading made 9real-time) or the first reading taken from memory (post-process) is stored in the OFFSET register.  If you do not want the first reading to be the null offset, you can select another value with the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register OFFSET property.
+
+HP3458A_VAL_MATH_PERCENT 8
+((reading-PERC register/PERC register)*100.  The percent PERC register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register PERC.
+
+HP3458A_VAL_MATH_PFAIL 9
+Reading vs. the MAX and MIN registers.  The MAX and MIN registers are specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MAX and the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MIN properties respectively.
+
+HP3458A_VAL_MATH_RMS 10
+Square the reading, apply filter operation, take square root.
+
+HP3458A_VAL_MATH_SCALE 11
+(reading-OFFSET register)/SCALE register.  The SCALE register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math SCALE register property.
+
+HP3458A_VAL_MATH_STAT 12
+Performs statistical calculations on the present set of readings and stores the results.  The results can be retrieved using the hp3458a FetchStats VI.
+
+HP3458A_VAL_MATH_CTHRM2K 13
+Temperature (celsius) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_CTHRM10K 14
+Temperature (celsius) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM2K 15
+Temperature (fahrenheit) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM10K 16
+Temperature (fahrenheit) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_CRTD85 17
+Temperature (celsius) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_CRTD92 18
+Temperature (celsius) of a 100ohm RTD with alpha of .003916
+
+HP3458A_VAL_MATH_FRTD85 19
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_FRTD92 20
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .003916"
+attribute: "Post-Process Math Operation B"
+	"Measurement Operation Options:Math Operations:Post-Process Math Operation B"
+	iL enum { HP3458A_VAL_MATH_OFF=0, HP3458A_VAL_MATH_CONT=1, HP3458A_VAL_MATH_CTHRM=2, HP3458A_VAL_MATH_DB=3, HP3458A_VAL_MATH_DBM=4, HP3458A_VAL_MATH_FILTER=5, HP3458A_VAL_MATH_FTHRM=6, HP3458A_VAL_MATH_NULL=7, HP3458A_VAL_MATH_PERCENT=8, HP3458A_VAL_MATH_PFAIL=9, HP3458A_VAL_MATH_RMS=10, HP3458A_VAL_MATH_SCALE=11, HP3458A_VAL_MATH_STAT=12, HP3458A_VAL_MATH_CTHRM2K=13, HP3458A_VAL_MATH_CTHRM10K=14, HP3458A_VAL_MATH_FTHRM2K=15, HP3458A_VAL_MATH_FTHRM10K=16, HP3458A_VAL_MATH_CRTD85=17, HP3458A_VAL_MATH_CRTD92=18, HP3458A_VAL_MATH_FRTD85=19, HP3458A_VAL_MATH_FRTD92=20} readwrite local 00118C44
+"Specifies the second post process math operation.  Any enabled post-process math operations except STAT and PFAIL are performed on each reading as it is moved from reading memory to the display or the output buffer.  The readings in memory are not altered by any post-process math operations.  The STAT and PFAIL post-process operations are performed using the readings in memory immediately after being enabled.  It is mandatory that you have readings available in memory before enabling the STAT or PFAIL post-process operation.
+
+An enabled post-process math operation stays enabled until you disable or change math operation, or enable real-time math operations.
+
+When two post-process math operations are enabled, Math A is performed on the reading first.  Next Math B is performed on the result of Math A.
+
+HP3458A_VAL_MATH_OFF 0
+Disable math operation
+
+HP3458A_VAL_MATH_CONT 1
+Enable previous math operation
+
+HP3458A_VAL_MATH_CTHRM 2
+Temperature (celsius) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_DB 3
+20*log(reading/REF register).  The dB REF register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_DBM 4
+10*log(reading^2/RES register/1mW).  The dBm RES register value is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register REF.
+
+HP3458A_VAL_MATH_FILTER 5
+Output of exponentially weighted digital low-pass filter
+
+HP3458A_VAL_MATH_FTHRM 6
+Temperature (fahrenheit) of a 5kohm thermistor
+
+HP3458A_VAL_MATH_NULL 7
+Selects the NULL math operation.  The NULL operation subtracts a value from each reading (following the first reading).  After you select the NULL operation, the first reading made 9real-time) or the first reading taken from memory (post-process) is stored in the OFFSET register.  If you do not want the first reading to be the null offset, you can select another value with the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register OFFSET property.
+
+HP3458A_VAL_MATH_PERCENT 8
+((reading-PERC register/PERC register)*100.  The percent PERC register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register PERC.
+
+HP3458A_VAL_MATH_PFAIL 9
+Reading vs. the MAX and MIN registers.  The MAX and MIN registers are specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MAX and the hp3458a>>Measurement Operation Options>>Math Operations>>Math Register MIN properties respectively.
+
+HP3458A_VAL_MATH_RMS 10
+Square the reading, apply filter operation, take square root.
+
+HP3458A_VAL_MATH_SCALE 11
+(reading-OFFSET register)/SCALE register.  The SCALE register is specified by the hp3458a>>Measurement Operation Options>>Math Operations>>Math SCALE register property.
+
+HP3458A_VAL_MATH_STAT 12
+Performs statistical calculations on the present set of readings and stores the results.  The results can be retrieved using the hp3458a FetchStats VI.
+
+HP3458A_VAL_MATH_CTHRM2K 13
+Temperature (celsius) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_CTHRM10K 14
+Temperature (celsius) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM2K 15
+Temperature (fahrenheit) of a 2kohm thermistor
+
+HP3458A_VAL_MATH_FTHRM10K 16
+Temperature (fahrenheit) of a 10kohm thermistor
+
+HP3458A_VAL_MATH_CRTD85 17
+Temperature (celsius) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_CRTD92 18
+Temperature (celsius) of a 100ohm RTD with alpha of .003916
+
+HP3458A_VAL_MATH_FRTD85 19
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .00385
+
+HP3458A_VAL_MATH_FRTD92 20
+Temperature (fahrenheit) of a 100ohm RTD with alpha of .003916"
+attribute: "Math Register DEGREE"
+	"Measurement Operation Options:Math Operations:Math Register DEGREE"
+	fD readwrite local 00118C45
+"Specifies the time constant for FILTER and RMS math operations.
+
+Valid Range: 0 to 2147483644
+"
+attribute: "Math Register MAX"
+	"Measurement Operation Options:Math Operations:Math Register MAX"
+	fD readwrite local 00118C46
+"The upper limit for PFAIL math operations.
+
+Valid Range: -1.0E9 to 1.0E9
+"
+attribute: "Math Register MIN"
+	"Measurement Operation Options:Math Operations:Math Register MIN"
+	fD readwrite local 00118C47
+"The lower limit for PFAIL math operations.
+
+Valid Range: -1.0E9 to 1.0E9
+"
+attribute: "Math Register OFFSET"
+	"Measurement Operation Options:Math Operations:Math Register OFFSET"
+	fD readwrite local 00118C48
+"The subtrahend for NULL and SCALE math operations.
+
+Valid Range: -1.0E9 to 1.0E9
+"
+attribute: "Math Register PERC"
+	"Measurement Operation Options:Math Operations:Math Register PERC"
+	fD readwrite local 00118C49
+"The percent value for the PERC math operation.
+
+Valid Range: -1.0E9 to 1.0E9
+"
+attribute: "Math Register REF"
+	"Measurement Operation Options:Math Operations:Math Register REF"
+	fD readwrite local 00118C4A
+"Reference value for the DB math operation.
+
+Valid Range: -1.0E9 to 1.0E9
+"
+attribute: "Math Register RES"
+	"Measurement Operation Options:Math Operations:Math Register RES"
+	fD readwrite local 00118C4B
+"The reference impedance for the DBM math operation.
+
+Valid Range: -1.0E9 to 1.0E9
+"
+attribute: "Math SCALE register"
+	"Measurement Operation Options:Math Operations:Math SCALE register"
+	fD readwrite local 00118C4C
+"The divisor in the SCALE math operation.
+
+Valid Range: -1.0E9 to 1.0E9
+"
+attribute: "Auto Range Value"
+	"Configuration Information:Auto Range Value"
+	fD readonly local 0013141B
+"Always returns the actual range the DMM is currently using, even when the DMM is auto-ranging.
+"
+attribute: "Aperture Time"
+	"Configuration Information:Aperture Time"
+	fD readwrite local 00131411
+"Returns the measurement aperture time for the current configuration.  The units for this property are either seconds or powerline cycles (PLCs) and are determined by the value of the hp3458a>>Configuration Information>>Aperture Time Units property.
+"
+attribute: "Aperture Time Units"
+	"Configuration Information:Aperture Time Units"
+	iL readonly local 00131412
+"Returns the units for the property hp3458a>>Configuration Information>>Aperture Time.  Possible values are the following:
+
+Defined Values:
+HP3458A_VAL_POWER_LINE_CYCLES (1) - The units for the hp3458a>>Configuration Information>>Aperture Time property are powerline cycles.
+"
+attribute: "ID Query Response"
+	"Miscellaneous Settings:ID Query Response"
+	string readonly local 00118C31
+"Returns the ID Query response string.  The instrument driver gets the value of this property when you pass TRUE for the ID Query parameter to the hp3458a Initialize or hp3458a Initialize With Options VI.
+    "
+attribute: "Beep Mode"
+	"Miscellaneous Settings:Beep Mode"
+	iL enum { HP3458A_VAL_BEEP_OFF=0, HP3458A_VAL_BEEP_ON=1, HP3458A_VAL_BEEP_ONCE=2} readwrite local 00118C38
+"Specifies the mode of the DMM's speaker.
+
+HP3458A_VAL_BEEP_OFF 0
+Turns off beeping
+
+HP3458A_VAL_BEEP_ON 1
+Turns on beeping
+
+HP3458A_VAL_BEEP_ONCE 2
+Beeps once now, then return to previous mode (either off or on)."
+attribute: "Display Enable"
+	"Miscellaneous Settings:Display Enable"
+	bool readwrite local 00118C37
+"Specifies whether to enable the DMM's display.  Disabling the display increases measurement speed.
+
+TRUE 1
+True
+
+FALSE 0
+False"

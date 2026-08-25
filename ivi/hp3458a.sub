@@ -1,0 +1,1703 @@
+FPAttributeValueFile
+
+n SubType="IVI"
+
+n SubVersion="1"
+
+v attrACCurrentRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+ 1.0E-4 (1.00000000000000E-004)
+  ""
+
+ 1.0E-3 (1.00000000000000E-003)
+  ""
+
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+
+v attrACVoltageRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+
+v attrAutoRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+
+v attrAutoZeroRangeTable DataType="i"
+ HP3458A_VAL_AUTO_ZERO_OFF (0)
+  "Zero measurement is updated once, and updated after every function, "
+  "range, aperture time, or resolution change.  This value and "
+  "HP3458A_VAL_AUTO_ZERO_ONCE do the same thing."
+
+ HP3458A_VAL_AUTO_ZERO_ON (1)
+  "Zero measurement is updated after every measurement."
+
+ HP3458A_VAL_AUTO_ZERO_ONCE (2)
+  "Zero measurement is updated once, then it is done again everytime after a "
+  "function, range, aperture time, or resolution change.  This value and "
+  "HP3458A_VAL_AUTO_ZERO_OFF do the same thing."
+
+
+v attrBeepAttributesTable DataType="i"
+ HP3458A_VAL_BEEP_OFF (0)
+  "Turns off beeping"
+
+ HP3458A_VAL_BEEP_ON (1)
+  "Turns on beeping"
+
+ HP3458A_VAL_BEEP_ONCE (2)
+  "Beeps once now, then return to previous mode (either off or on)."
+
+
+v attrDCCurrentRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+ 1.0E-7 (1.00000000000000E-007)
+  ""
+
+ 1.0E-6 (1.00000000000000E-006)
+  ""
+
+ 1.0E-5 (1.00000000000000E-005)
+  ""
+
+ 1.0E-4 (1.00000000000000E-004)
+  ""
+
+ 1.0E-3 (1.00000000000000E-003)
+  ""
+
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+
+v attrDCVoltageRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+
+v attrDSSSRangeTable DataType="d"
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+
+v attrExternalOutputTable DataType="i"
+ HP3458A_VAL_NONE (-1)
+  "Disable the Ext Out connector."
+
+ HP3458A_VAL_INPUT_COMPLETE (101)
+  "Generate signal on input complete.  A 1 us pulse is generated after A/D "
+  "converter has integrated each reading or, for direct-sampling or "
+  "sub-sampling measurement functions, after the track and hold has acquired "
+  "the input signal."
+
+ HP3458A_VAL_PULSE_ONCE (102)
+  "Generate a 1 us pulse immediately and then set the external output to "
+  "none."
+
+ HP3458A_VAL_APERTURE_WAVEFORM (103)
+  "Generate signal on aperture waveform.  A level indicating when the A/D "
+  "converter is making a measurement."
+
+ HP3458A_VAL_BURST_COMPLETE (104)
+  "Generate signal on burst complete.  A 1 us pulse is generated following a "
+  "group of readings."
+
+ HP3458A_VAL_SRQ_OCCURRED (105)
+  "Generate signal on status event occurring.  A 1 us pulse is generated "
+  "whenever a status register event occurs that has been enabled to assert "
+  "the GPIB SRQ."
+
+ HP3458A_VAL_MEAS_COMPLETE (106)
+  "Generate signal on measure complete.  A 1 us pulse is generated after "
+  "each reading."
+
+
+v attrExtoutPolarityTable DataType="i"
+ HP3458A_VAL_NEGATIVE (0)
+  ""
+
+ HP3458A_VAL_POSITIVE (1)
+  ""
+
+
+v attrFsourceTable DataType="i"
+ HP3458A_VAL_AC_VOLTS (2)
+  "AC volts"
+
+ HP3458A_VAL_AC_PLUS_DC_VOLTS (106)
+  "AC plus DC volts"
+
+ HP3458A_VAL_AC_CURRENT (4)
+  "AC current"
+
+ HP3458A_VAL_AC_PLUS_DC_CURRENT (107)
+  "AC plus DC current"
+
+
+v attrFunctionRangeTable DataType="i"
+ HP3458A_VAL_DC_VOLTS (1)
+  "DC Volts"
+
+ HP3458A_VAL_AC_VOLTS (2)
+  "AC Volts (analog RMS conversion)"
+
+ HP3458A_VAL_DC_CURRENT (3)
+  "DC Current"
+
+ HP3458A_VAL_AC_CURRENT (4)
+  "AC Current"
+
+ HP3458A_VAL_2_WIRE_RES (5)
+  "2 Wire Resistance"
+
+ HP3458A_VAL_4_WIRE_RES (101)
+  "4 Wire Resistance"
+
+ HP3458A_VAL_AC_PLUS_DC_VOLTS (106)
+  "AC + DC Volts (analog RMS conversion)"
+
+ HP3458A_VAL_AC_PLUS_DC_CURRENT (107)
+  "AC + DC Current"
+
+ HP3458A_VAL_FREQ (104)
+  "Frequency.  Use the HP3458A_ATTR_FREQ_SOURCE attribute to specify the "
+  "type of signal to be used as the input signal."
+
+ HP3458A_VAL_PERIOD (105)
+  "Period.  Use the HP3458A_ATTR_FREQ_SOURCE attribute to specify the type "
+  "of signal to be used as the input signal."
+
+ HP3458A_VAL_AC_VOLTS_RNDM (1001)
+  "AC Volts (random sampling conversion)"
+
+ HP3458A_VAL_AC_PLUS_DC_VOLTS_RNDM (1003)
+  "AC + DC Volts (random sampling conversion)"
+
+ HP3458A_VAL_AC_VOLTS_SYNC (1002)
+  "AC Volts (synchronous sampling conversion)"
+
+ HP3458A_VAL_AC_PLUS_DC_VOLTS_SYNC (1004)
+  "AC + DC Volts (synchronous sampling conversion)"
+
+ HP3458A_VAL_AC_CPL_DIRECT (1005)
+  "AC coupled direct sampling.  This function measures only the AC component "
+  "of the input waveform."
+
+ HP3458A_VAL_DC_CPL_DIRECT (1006)
+  "DC coupled direct sampling.  This function measures the AC and DC "
+  "components of the input waveform."
+
+ HP3458A_VAL_AC_CPL_SUB (1007)
+  "AC coupled sub-sampling.  This function measures only the AC component of "
+  "the input waveform."
+
+ HP3458A_VAL_DC_CPL_SUB (1008)
+  "DC coupled sub-sampling.  This function measures the AC and DC components "
+  "of the input waveform."
+
+
+v attrLevelTriggerSlopeRangeTable DataType="i"
+ HP3458A_VAL_NEGATIVE (0)
+  ""
+
+ HP3458A_VAL_POSITIVE (1)
+  ""
+
+
+v attrMathTable DataType="i"
+ HP3458A_VAL_MATH_OFF (0)
+  "Disable math operation"
+
+ HP3458A_VAL_MATH_CONT (1)
+  "Enable previous math operation"
+
+ HP3458A_VAL_MATH_CTHRM (2)
+  "Temperature (celsius) of a 5kohm thermistor"
+
+ HP3458A_VAL_MATH_DB (3)
+  "20*log(reading/REF register).  The dB REF register value is specified by "
+  "the HP3458A_ATTR_MATH_REG_DB_REF."
+
+ HP3458A_VAL_MATH_DBM (4)
+  "10*log(reading^2/RES register/1mW).  The dBm RES register value is "
+  "specified by the HP3458A_ATTR_MATH_REG_DB_REF."
+
+ HP3458A_VAL_MATH_FILTER (5)
+  "Output of exponentially weighted digital low-pass filter"
+
+ HP3458A_VAL_MATH_FTHRM (6)
+  "Temperature (fahrenheit) of a 5kohm thermistor"
+
+ HP3458A_VAL_MATH_NULL (7)
+  "Selects the NULL math operation.  The NULL operation subtracts a value "
+  "from each reading (following the first reading).  After you select the "
+  "NULL operation, the first reading made 9real-time) or the first reading "
+  "taken from memory (post-process) is stored in the OFFSET register.  If you "
+  "do not want the first reading to be the null offset, you can select "
+  "another value with the HP3458A_ATTR_MATH_REG_OFFSET attribute."
+
+ HP3458A_VAL_MATH_PERCENT (8)
+  "((reading-PERC register/PERC register)*100.  The percent PERC register is "
+  "specified by the HP3458A_ATTR_MATH_REG_PERCENT."
+
+ HP3458A_VAL_MATH_PFAIL (9)
+  "Reading vs. the MAX and MIN registers.  The MAX and MIN registers are "
+  "specified by the HP3458A_ATTR_MATH_REG_MAX and the "
+  "HP3458A_ATTR_MATH_REG_MIN attributes respectively."
+
+ HP3458A_VAL_MATH_RMS (10)
+  "Square the reading, apply filter operation, take square root."
+
+ HP3458A_VAL_MATH_SCALE (11)
+  "(reading-OFFSET register)/SCALE register.  The SCALE register is "
+  "specified by the HP3458A_ATTR_MATH_REG_SCALE attribute."
+
+ HP3458A_VAL_MATH_STAT (12)
+  "Performs statistical calculations on the present set of readings and "
+  "stores the results.  The results can be retrieved using the "
+  "hp3458a_FetchStats function."
+
+ HP3458A_VAL_MATH_CTHRM2K (13)
+  "Temperature (celsius) of a 2kohm thermistor"
+
+ HP3458A_VAL_MATH_CTHRM10K (14)
+  "Temperature (celsius) of a 10kohm thermistor"
+
+ HP3458A_VAL_MATH_FTHRM2K (15)
+  "Temperature (fahrenheit) of a 2kohm thermistor"
+
+ HP3458A_VAL_MATH_FTHRM10K (16)
+  "Temperature (fahrenheit) of a 10kohm thermistor"
+
+ HP3458A_VAL_MATH_CRTD85 (17)
+  "Temperature (celsius) of a 100ohm RTD with alpha of .00385"
+
+ HP3458A_VAL_MATH_CRTD92 (18)
+  "Temperature (celsius) of a 100ohm RTD with alpha of .003916"
+
+ HP3458A_VAL_MATH_FRTD85 (19)
+  "Temperature (fahrenheit) of a 100ohm RTD with alpha of .00385"
+
+ HP3458A_VAL_MATH_FRTD92 (20)
+  "Temperature (fahrenheit) of a 100ohm RTD with alpha of .003916"
+
+
+v attrMeasCompleteDestRangeTable DataType="i"
+ HP3458A_VAL_NONE (-1)
+  "The DMM does not send the measurement-complete signal."
+
+ HP3458A_VAL_EXTERNAL (2)
+  "The DMM sends the measurement-complete signal on the external trigger "
+  "line."
+
+
+v attrRandomRelativeResolutionRangeTable DataType="d"
+ 0.01 (1.00000000000000E-002)
+  ""
+
+
+v attrRelativeResolutionRangeTable DataType="d"
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.001 (1.00000000000000E-003)
+  ""
+
+ 0.0001 (1.00000000000000E-004)
+  ""
+
+ 0.00001 (1.00000000000000E-005)
+  ""
+
+
+v attrResistanceRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+ 1.0E4 (1.00000000000000E+004)
+  ""
+
+ 1.0E5 (1.00000000000000E+005)
+  ""
+
+ 1.0E6 (1.00000000000000E+006)
+  ""
+
+ 1.0E7 (1.00000000000000E+007)
+  ""
+
+ 1.0E8 (1.00000000000000E+008)
+  ""
+
+ 1.0E9 (1.00000000000000E+009)
+  ""
+
+
+v attrSampleTriggerRangeTable DataType="i"
+ HP3458A_VAL_IMMEDIATE (1)
+  "The DMM does not wait for a trigger of any kind between measurements."
+
+ HP3458A_VAL_EXTERNAL (2)
+  ""
+
+ HP3458A_VAL_INTERVAL (10)
+  "The DMM waits between measurements for the length of time you specify "
+  "with the HP3458A_ATTR_SAMPLE_INTERVAL attribute."
+
+ HP3458A_VAL_LEVEL (1001)
+  ""
+
+ HP3458A_VAL_LINE (1002)
+  ""
+
+
+v attrSyncModeRangeTable DataType="i"
+ HP3458A_VAL_SYNC_AUTO (1)
+  "For synchronous AC Volts or AC+DC Volts measurement functions using the "
+  "level trigger source, if the input signal is removed during a reading and "
+  "does not return within a certain amount of time, the measurement method "
+  "changes to random so that the reading can be completed.  After the "
+  "reading, the measurement method returns to synchronous."
+
+ HP3458A_VAL_SYNC_HOLD (4)
+  "For synchronous AC Volts or AC+DC Volts measurement functions using the "
+  "level trigger source, the measurement method will not automatically change "
+  "from synchronous to random when the input signal is removed."
+
+
+v attrSyncRelativeResolutionRangeTable DataType="d"
+ 1 (1.00000000000000E+000)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.001 (1.00000000000000E-003)
+  ""
+
+
+v attrSyncSourceRangeTable DataType="i"
+ HP3458A_VAL_EXTERNAL (2)
+  "Synchronize with Ext Trig input."
+
+ HP3458A_VAL_LEVEL (1001)
+  "Synchronize with voltage level (specified by the "
+  "HP3458A_ATTR_LEVEL_TRIGGER_VOLTAGE) on the input signal using the slope "
+  "(specified by the HP3458A_ATTR_LEVEL_TRIGGER_SLOPE).  \n"
+  "\n"
+  "For the synchronous AC Volts and AC+DC Volts, the level trigger voltage "
+  "and the slope are determined automatically and cannot be specified."
+
+
+v attrTrigLevelCouplingTable DataType="i"
+ HP3458A_VAL_DC (1)
+  "DC-coupled input to level-detection circuitry."
+
+ HP3458A_VAL_AC (2)
+  "AC-coupled input to level-detection circuitry."
+
+
+v attrTriggerSlopeRangeTable DataType="i"
+ HP3458A_VAL_NEGATIVE (0)
+  ""
+
+
+v attrTriggerSourceRangeTable DataType="i"
+ HP3458A_VAL_IMMEDIATE (1)
+  "The DMM does not wait for a trigger of any kind."
+
+ HP3458A_VAL_EXTERNAL (2)
+  "The DMM waits for a trigger on the external trigger input."
+
+ HP3458A_VAL_LEVEL (1001)
+  "The DMM waits for the input voltage to cross a specified value with a "
+  "specified slope."
+
+ HP3458A_VAL_LINE (1002)
+  "The DMM waits until the power line voltage crosses zero volts."
+
+
+v attr_ACDCV_FunctionRangeTable DataType="d"
+ HP3458A_VAL_AC_PLUS_DC_VOLTS (1.06000000000000E+002)
+  ""
+
+ HP3458A_VAL_AC_PLUS_DC_VOLTS_RNDM (1.00300000000000E+003)
+  ""
+
+ HP3458A_VAL_AC_PLUS_DC_VOLTS_SYNC (1.00400000000000E+003)
+  ""
+
+
+v attr_ACV_FunctionRangeTable DataType="d"
+ HP3458A_VAL_AC_VOLTS (2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AC_VOLTS_RNDM (1.00100000000000E+003)
+  ""
+
+ HP3458A_VAL_AC_VOLTS_SYNC (1.00200000000000E+003)
+  ""
+
+
+v Boolean_values DataType="i"
+ VI_TRUE (1)
+  "True"
+
+ VI_FALSE (0)
+  "False"
+
+
+v accuracyDcCurrentTable DataType="d"
+ 1.0E-7 (1.00000000000000E-007)
+  ""
+
+ 1.0E-6 (1.00000000000000E-006)
+  ""
+
+ 1.0E-5 (1.00000000000000E-005)
+  ""
+
+ 1.0E-4 (1.00000000000000E-004)
+  ""
+
+ 1.0E-3 (1.00000000000000E-003)
+  ""
+
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+
+v accuracyDcVoltsTable DataType="d"
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+
+v accuracyDigitalSamplingTable DataType="d"
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+
+v accuracyResistanceTable DataType="d"
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+ 1.0E4 (1.00000000000000E+004)
+  ""
+
+ 1.0E5 (1.00000000000000E+005)
+  ""
+
+ 1.0E6 (1.00000000000000E+006)
+  ""
+
+ 1.0E7 (1.00000000000000E+007)
+  ""
+
+ 1.0E8 (1.00000000000000E+008)
+  ""
+
+ 1.0E9 (1.00000000000000E+009)
+  ""
+
+
+v accuracyWaveformTable DataType="d"
+ 5.0E-4 (5.00000000000000E-004)
+  ""
+
+ 1.0E-4 (1.00000000000000E-004)
+  ""
+
+
+v attrPowerlineFreqRangeTable DataType="d"
+ HP3458A_VAL_50_HERTZ (5.00000000000000E+001)
+  "50 Hertz"
+
+ HP3458A_VAL_60_HERTZ (6.00000000000000E+001)
+  "60 Hertz"
+
+ HP3458A_VAL_400_HERTZ (4.00000000000000E+002)
+  "400 Hertz"
+
+ HP3458A_VAL_AUTO_LINE_FREQ (-1.00000000000000E+000)
+  ""
+
+
+v attrCurrentRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+ 1.0E-7 (1.00000000000000E-007)
+  ""
+
+ 1.0E-6 (1.00000000000000E-006)
+  ""
+
+ 1.0E-5 (1.00000000000000E-005)
+  ""
+
+ 1.0E-4 (1.00000000000000E-004)
+  ""
+
+ 1.0E-3 (1.00000000000000E-003)
+  ""
+
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+
+v attrVoltageRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  ""
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+
+v attrMemoryModeTable DataType="i"
+ HP3458A_VAL_OFF (0)
+  "Memory buffer off"
+
+ HP3458A_VAL_LIFO (1)
+  "Memory buffer in LIFO mode"
+
+ HP3458A_VAL_FIFO (2)
+  "Memory buffer in FIFO mode"
+
+ HP3458A_VAL_CONT (3)
+  "Re-enables memory buffer to prior mode"
+
+
+v attrVoltageNOAUTORangeTable DataType="d"
+ 0.01 (1.00000000000000E-002)
+  ""
+
+ 0.1 (1.00000000000000E-001)
+  ""
+
+ 1.0 (1.00000000000000E+000)
+  ""
+
+ 10.0 (1.00000000000000E+001)
+  ""
+
+ 100.0 (1.00000000000000E+002)
+  ""
+
+ 1000.0 (1.00000000000000E+003)
+  ""
+
+
+v VDCRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  "Configures the DMM to calculate the range before each measurement "
+  "automatically. "
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  "Disables auto-ranging.  The DMM sets the range to the value it most "
+  "recently calculated."
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  "Configures the DMM to calculate the range before the next measurement.  "
+  "The DMM uses this range value for all subsequent measurements."
+
+
+v VACRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  "Configures the DMM to calculate the range before each measurement "
+  "automatically. "
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  "Disables auto-ranging.  The DMM sets the range to the value it most "
+  "recently calculated."
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  "Configures the DMM to calculate the range before the next measurement.  "
+  "The DMM uses this range value for all subsequent measurements."
+
+
+v ohmsRangeTable DataType="d"
+ HP3458A_VAL_AUTO_RANGE_ON (-1.00000000000000E+000)
+  "Configures the DMM to calculate the range before each measurement "
+  "automatically. "
+
+ HP3458A_VAL_AUTO_RANGE_OFF (-2.00000000000000E+000)
+  "Disables auto-ranging.  The DMM sets the range to the value it most "
+  "recently calculated."
+
+ HP3458A_VAL_AUTO_RANGE_ONCE (-3.00000000000000E+000)
+  "Configures the DMM to calculate the range before the next measurement.  "
+  "The DMM uses this range value for all subsequent measurements."
+
+
+v attrTriggerDelayRangeTable DataType="d"
+ HP3458A_VAL_AUTO_DELAY_ON (-1.00000000000000E+000)
+  "Configures the DMM to calculate the trigger delay before each "
+  "measurement."
+
+ HP3458A_VAL_AUTO_DELAY_OFF (-2.00000000000000E+000)
+  "Stops the DMM from calculating the trigger delay.  Sets the trigger delay "
+  "to the last trigger delay the DMM calculated.\n"
+
+
+v attrApertureTimeUnitsRangeTable DataType="i"
+ HP3458A_VAL_SECONDS (0)
+  "Seconds"
+
+ HP3458A_VAL_POWER_LINE_CYCLES (1)
+  "Power Line Cycles"
+
+
+0 hp3458a_SetAttributeViInt32 3 4 false s DataType="ViInt32"
+0 hp3458a_GetAttributeViInt32 3 4 false g DataType="ViInt32"
+0 hp3458a_CheckAttributeViInt32 3 4 false s DataType="ViInt32"
+0 hp3458a_SetAttributeViReal64 3 4 false s DataType="ViReal64"
+0 hp3458a_GetAttributeViReal64 3 4 false g DataType="ViReal64"
+0 hp3458a_CheckAttributeViReal64 3 4 false s DataType="ViReal64"
+0 hp3458a_SetAttributeViSession 3 4 false s DataType="ViSession"
+0 hp3458a_GetAttributeViSession 3 4 false g DataType="ViSession"
+0 hp3458a_CheckAttributeViSession 3 4 false s DataType="ViSession"
+0 hp3458a_SetAttributeViBoolean 3 4 false s DataType="ViBoolean"
+0 hp3458a_GetAttributeViBoolean 3 4 false g DataType="ViBoolean"
+0 hp3458a_CheckAttributeViBoolean 3 4 false s DataType="ViBoolean"
+0 hp3458a_SetAttributeViString 3 4 false s DataType="ViString"
+0 hp3458a_GetAttributeViString 3 5 false g DataType="ViString"
+0 hp3458a_CheckAttributeViString 3 4 false s DataType="ViString"
+
+1 all "Inherent IVI Attributes"
+  "Attributes common to all IVI instrument drivers."
+
+2 all "User Options"
+  "Attributes you can set to affect the operation of this instrument driver.\n"
+  "    "
+
+3 all "Range Check" HP3458A_ATTR_RANGE_CHECK ViBoolean gs Boolean_values
+  "Specifies whether to validate attribute values and function parameters.  "
+  "If enabled, the instrument driver validates the parameter values that you "
+  "pass to driver functions.  Range checking parameters is very useful for "
+  "debugging.  After you validate your program, you can set this attribute to "
+  "VI_FALSE to disable range checking and maximize performance.\n"
+  "    The default value is VI_TRUE.   Use the hp3458a_InitWithOptions "
+  "function to override this value.\n"
+  "\n"
+  "Attribute Value: 1050002"
+
+3 all "Query Instrument Status" HP3458A_ATTR_QUERY_INSTRUMENT_STATUS ViBoolean gs Boolean_values
+  "Specifies whether the instrument driver queries the instrument status "
+  "after each operation.  Querying the instrument status is very useful for "
+  "debugging.  After you validate your program, you can set this attribute to "
+  "VI_FALSE to disable status checking and maximize performance\n"
+  "    The instrument driver can choose to ignore status checking for "
+  "particular attributes regardless of the setting of this attribute.\n"
+  "    The default value is VI_TRUE.   Use the hp3458a_InitWithOptions "
+  "function to override this value.\n"
+  "\n"
+  "Attribute Value: 1050003"
+
+3 all "Cache" HP3458A_ATTR_CACHE ViBoolean gs Boolean_values
+  "Specifies whether to cache the value of attributes.  When caching is "
+  "enabled, the instrument driver keeps track of the current instrument "
+  "settings and avoids sending redundant commands to the instrument.  Thus, "
+  "you can significantly increase execution speed.\n"
+  "    The instrument driver can choose always to cache or never to cache "
+  "particular attributes regardless of the setting of this attribute.\n"
+  "    The default value is VI_TRUE.   Use the hp3458a_InitWithOptions "
+  "function to override this value.\n"
+  "\n"
+  "Attribute Value: 1050004"
+
+3 all "Simulate" HP3458A_ATTR_SIMULATE ViBoolean gs Boolean_values
+  "Specifies whether or not to simulate instrument driver I/O operations.  "
+  "If simulation is enabled, instrument driver functions perform range "
+  "checking and call Ivi_GetAttribute and Ivi_SetAttribute functions, but "
+  "they do not perform instrument I/O.  For output parameters that represent "
+  "instrument data, the instrument driver functions return calculated values.\n"
+  "    The default value is VI_FALSE.   Use the hp3458a_InitWithOptions "
+  "function to override this value.\n"
+  "\n"
+  "Attribute Value: 1050005"
+
+3 all "Record Value Coercions" HP3458A_ATTR_RECORD_COERCIONS ViBoolean gs Boolean_values
+  "Specifies whether the IVI engine keeps a list of the value coercions it "
+  "makes for ViInt32 and ViReal64 attributes.  You call "
+  "hp3458a_GetNextCoercionRecord to extract and delete the oldest coercion "
+  "record from the list.\n"
+  "    The default value is VI_FALSE.   Use the hp3458a_InitWithOptions "
+  "function to override this value.\n"
+  "\n"
+  "Attribute Value: 1050006"
+
+3 all "Interchange Check" HP3458A_ATTR_INTERCHANGE_CHECK ViBoolean gs Boolean_values
+  "Specifies whether to perform interchangeability checking and retrieve "
+  "interchangeability warnings when you call hp3458a_Initiate, hp3458a_Read "
+  "or hp3458a_ReadMultiPoint. \n"
+  "\n"
+  "The default value is VI_FALSE.\n"
+  "\n"
+  "Interchangeability warnings indicate that using your application with a "
+  "different instrument might cause different behavior.  You call "
+  "hp3458a_GetNextInterchangeWarning to extract interchange warnings.  Call "
+  "the hp3458a_ClearInterchangeWarnings function to clear the list of "
+  "interchangeability warnings without reading them.\n"
+  "\n"
+  "Interchangeability checking examines the attributes in a capability group "
+  "only if you specify a value for at least one attribute within that group.  "
+  "Interchangeability warnings can occur when an attribute affects the "
+  "behavior of the instrument and you have not set that attribute, or the "
+  "attribute has been invalidated since you set it.\n"
+  "\n"
+  "Attribute Value: 1050021"
+
+2 all "Driver Identification"
+  "Attributes that provide identity and version information about this "
+  "instrument driver.\n"
+  "    "
+
+3 all "Description" HP3458A_ATTR_SPECIFIC_DRIVER_DESCRIPTION ViString g
+  "A string that contains a brief description of the specific driver\n"
+  "\n"
+  "Attribute Value: 1050514"
+
+3 all "Driver Prefix" HP3458A_ATTR_SPECIFIC_DRIVER_PREFIX ViString g
+  "A string that contains the prefix for the instrument driver.  The name of "
+  "each user-callable function in this driver starts with this prefix.\n"
+  "\n"
+  "Attribute Value: 1050302"
+
+3 all "Driver Vendor" HP3458A_ATTR_SPECIFIC_DRIVER_VENDOR ViString g
+  "A string that contains the name of the vendor that supplies this driver.\n"
+  "\n"
+  "Attribute Value: 1050513"
+
+3 all "Revision" HP3458A_ATTR_SPECIFIC_DRIVER_REVISION ViString g
+  "A string that contains additional version information about this "
+  "instrument driver.\n"
+  "\n"
+  "Attribute Value: 1050551"
+
+3 all "Class Specification Major Version" HP3458A_ATTR_SPECIFIC_DRIVER_CLASS_SPEC_MAJOR_VERSION ViInt32 g
+  "The major version number of the class specification with which this "
+  "driver is compliant.\n"
+  "\n"
+  "Attribute Value: 1050515"
+
+3 all "Class Specification Minor Version" HP3458A_ATTR_SPECIFIC_DRIVER_CLASS_SPEC_MINOR_VERSION ViInt32 g
+  "The minor version number of the class specification with which this "
+  "driver is compliant.\n"
+  "\n"
+  "Attribute Value: 1050516"
+
+2 all "Driver Capabilities"
+  "Attributes that provide information about the capabilities of this "
+  "instrument driver.\n"
+  "    "
+
+3 all "Supported Instrument Models" HP3458A_ATTR_SUPPORTED_INSTRUMENT_MODELS ViString g
+  "Contains a model code of the instrument. For drivers that support more "
+  "than one device, this attribute contains a comma-separated list of "
+  "supported instrument models.\n"
+  "\n"
+  "Attribute Value: 1050327"
+
+3 all "Class Group Capabilities" HP3458A_ATTR_GROUP_CAPABILITIES ViString g
+  "A string that contains a comma-separated list of class-extention groups "
+  "that this driver implements.\n"
+  "\n"
+  "Attribute Value: 1050401"
+
+3 all "Number of Channels" HP3458A_ATTR_CHANNEL_COUNT ViInt32 g
+  "Indicates the number of channels that the specific instrument driver "
+  "supports.  \n"
+  "    For each attribute for which the IVI_VAL_MULTI_CHANNEL flag attribute "
+  "is set, the IVI engine maintains a separate cache value for each channel.\n"
+  "\n"
+  "Attribute Value: 1050203"
+
+2 all "Instrument Identification"
+  "Attributes that provide identity information about the instrument that "
+  "you are using.    "
+
+3 all "Manufacturer" HP3458A_ATTR_INSTRUMENT_MANUFACTURER ViString g
+  "A string that contains the name of the instrument manufacturer you are "
+  "currently using.\n"
+  "\n"
+  "Attribute Value: 1050511"
+
+3 all "Model" HP3458A_ATTR_INSTRUMENT_MODEL ViString g
+  "A string that contains the model number or name of the instrument that "
+  "you are currently using.\n"
+  "\n"
+  "Attribute Value: 1050512"
+
+3 all "Firmware Revision" HP3458A_ATTR_INSTRUMENT_FIRMWARE_REVISION ViString g
+  "A string that contains the firmware revision information for the "
+  "instrument you are currently using.\n"
+  "\n"
+  "Attribute Value: 1050510"
+
+2 all "Error Info"
+  "Attributes for error information.\n"
+  "    "
+
+2 all "Advanced Session Information"
+  "Attributes that contain additional information concerning the instrument "
+  "driver session.\n"
+  "    "
+
+3 all "Driver Setup" HP3458A_ATTR_DRIVER_SETUP ViString g
+  "This attribute indicates the Driver Setup string that the user specified "
+  "when initializing the driver.\n"
+  "\n"
+  "Some cases exist where the end-user must specify instrument driver options "
+  "at initialization time.  An example of this is specifying a particular "
+  "instrument model from among a family of instruments that the driver "
+  "supports.  This is useful when using simulation.  The end-user can specify "
+  "driver-specific options through the DriverSetup keyword in the "
+  "optionsString parameter to the hp3458a_InitWithOptions function, or "
+  "through the IVI Configuration Utility.\n"
+  "\n"
+  "If the user does not specify a Driver Setup string, this attribute returns "
+  "an empty string.\n"
+  "\n"
+  "Attribute Value: 1050007"
+
+3 all "Logical Name" HP3458A_ATTR_LOGICAL_NAME ViString g
+  "A string containing the logical name you specified when opening the "
+  "current IVI session.\n"
+  "     You may pass a logical name to the hp3458a_init or "
+  "hp3458a_InitWithOptions functions.  The IVI Configuration utility must "
+  "contain an entry for the logical name.  The logical name entry refers to a "
+  "virtual instrument section in the IVI Configuration file.  The virtual "
+  "instrument section specifies a physical device and initial user options.\n"
+  "\n"
+  "Attribute Value: 1050305"
+
+3 all "Resource Descriptor" HP3458A_ATTR_IO_RESOURCE_DESCRIPTOR ViString g
+  "Indicates the resource descriptor the driver uses to identify the "
+  "physical device.\n"
+  "    If you initialize the driver with a logical name, this attribute "
+  "contains the resource descriptor that corresponds to the entry in the IVI "
+  "Configuration utility.  \n"
+  "    If you initialize the instrument driver with the resource descriptor, "
+  "this attribute contains that value.\n"
+  "\n"
+  "Attribute Value: 1050304"
+
+1 all "Basic Operation"
+  "Attributes that control the basic features of the DMM."
+
+2 all "Function" HP3458A_ATTR_FUNCTION ViInt32 gs attrFunctionRangeTable
+  "Specifies the measurement function.\n"
+  "\n"
+  "Attribute Value: 1250001"
+
+2 all "Range" HP3458A_ATTR_RANGE ViReal64 gs
+  "Specifies the measurement range.  You use positive values to represent "
+  "the absolute value of the maximum expected measurement.  The value is in "
+  "units appropriate for the current value of the HP3458A_ATTR_FUNCTION "
+  "attribute.  For example, when you set the HP3458A_ATTR_FUNCTION attribute "
+  "to HP3458A_VAL_DC_VOLTS, the units are volts.  For example, setting this "
+  "attribute to 10.0 configures the DMM to measure DC voltages from -10.0 to "
+  "+10.0 volts.\n"
+  "\n"
+  "Negative values are reserved for controlling the DMM's auto-ranging "
+  "capability.\n"
+  "- HP3458A_VAL_AUTO_RANGE_ON (-1.0) - Configures the DMM to calculate the "
+  "range before each measurement automatically.\n"
+  "- HP3458A_VAL_AUTO_RANGE_OFF (-2.0) - Disables auto-ranging.  The DMM sets "
+  "the range to the value it most recently calculated.\n"
+  "- HP3458A_VAL_AUTO_RANGE_ONCE (-3.0) - Configures the DMM to calculate the "
+  "range before the next measurement.  The DMM uses this range value for all "
+  "subsequent measurements.\n"
+  "    \n"
+  "Valid Manual Range:  The valid manual range depends on the measurement "
+  "function you select with the HP3458A_ATTR_FUNCTION attribute:\n"
+  "DC Volts: 0.1 to 1000.0 volts\n"
+  "AC Volts: 0.01 to 1000.0 volts\n"
+  "DC Current: 0.0000001 to 1.0 amperes\n"
+  "AC Current: 0.0001 to 1.0 amperes\n"
+  "2-Wire Resistance: 10.0 to 1.0E9 ohms\n"
+  "4-Wire Resistance: 10.0 to 1.0E9 ohms\n"
+  "AC plus DC Volts: 0.01 to 1000.0 volts\n"
+  "AC plus DC Current: 0.0001 to 1.0 amperes\n"
+  "Frequency: ** See Notes (1) below\n"
+  "Period: ** See Notes (1) below\n"
+  "AC Volts (Random): 0.01 to 1000.0 volts\n"
+  "AC Volts (Sync): 0.01 to 1000.0 volts\n"
+  "AC plus DC Volts (Random): 0.01 to 1000.0 volts\n"
+  "AC plus DC Volts (Sync): 0.01 to 1000.0 volts\n"
+  "AC Coupled Direct-Sampling: 0.01 to 1000.0 volts\n"
+  "DC Coupled Direct-Sampling: 0.01 to 1000.0 volts\n"
+  "AC Coupled Sub-Sampling: 0.01 to 1000.0 volts\n"
+  "DC Coupled Sub-Sampling: 0.01 to 1000.0 volts\n"
+  "\n"
+  "Notes:\n"
+  "\n"
+  "(1) The value you pass in is coerced to the lowest multiple of 10 value "
+  "that can handle the specified value.  For example if you pass in the value "
+  "15.0, it is coerced to 100.0.\n"
+  "\n"
+  "(2) For the Frequency and Period measurement functions, this attribute "
+  "determines the voltage or current threshold.  The valid manual range "
+  "depends on the frequency source you are set to.  The frequency source is "
+  "specified by the HP3458A_ATTR_FREQ_SOURCE attribute.  For example, if the "
+  "frequency source is set to AC Volts, the valid manual range is the same as "
+  "the AC Volts measurement function's.\n"
+  "\n"
+  "(3) The AC Coupled Direct-Sampling, DC Coupled Direct-Sampling, AC Coupled "
+  "Sub-Sampling, and DC Coupled Sub-Sampling measurement functions do not "
+  "support HP3458A_VAL_AUTO_RANGE_ONCE, HP3458A_VAL_AUTO_RANGE_OFF, or "
+  "HP3458A_VAL_AUTO_RANGE_ON. \n"
+  "\n"
+  "(4) Setting this parameter to HP3458A_VAL_AUTO_RANGE_ONCE configures the "
+  "DMM to auto-range once, turn auto-range off, and then remain at the "
+  "current maximum range.\n"
+  "\n"
+  "(5) Setting this parameter to HP3458A_VAL_AUTO_RANGE_OFF configures the "
+  "DMM to stop auto-ranging and keep the range fixed at the current maximum "
+  "range.  \n"
+  "\n"
+  "(6) After you set this attribute to HP3458A_VAL_AUTO_RANGE_OFF or "
+  "HP3458A_VAL_AUTO_RANGE_ONCE, further queries of this attribute return the "
+  "actual range.  When you set this attribute to HP3458A_VAL_AUTO_RANGE_ON, "
+  "you can obtain the actual range the DMM is currently using by getting the "
+  "value of the HP3458A_ATTR_AUTO_RANGE_VALUE attribute.\n"
+  "\n"
+  "Attribute Value: 1250002"
+
+2 all "Resolution" HP3458A_ATTR_RESOLUTION_ABSOLUTE ViReal64 gs
+  "Specifies the  measurement resolution in absolute units. \n"
+  "\n"
+  "Setting this parameter to lower values increases the measurement accuracy. "
+  " Setting this parameter to higher values increases the measurement speed.  "
+  "    \n"
+  "\n"
+  "The valid range depends on the current measurement function and the "
+  "current measurement range that you select with the HP3458A_ATTR_FUNCTION "
+  "and the HP3458A_ATTR_RANGE attributes.\n"
+  "\n"
+  "Attribute Value: 1250008"
+
+1 all "Trigger"
+  "Attributes that configure the triggering capabilities of the DMM."
+
+2 all "Trigger Source" HP3458A_ATTR_TRIGGER_SOURCE ViInt32 gs attrTriggerSourceRangeTable
+  "Specifies the trigger source.  After you call either the hp3458a_Read or "
+  "the hp3458a_Initiate function, the DMM waits for the trigger you specify "
+  "with this attribute.  After it receives the trigger, the DMM waits the "
+  "length of time you specify with the HP3458A_ATTR_TRIGGER_DELAY attribute.  "
+  "The DMM then takes a measurement.  When you set this attribute to "
+  "HP3458A_VAL_LEVEL the DMM waits for the input voltage to cross the "
+  "specified value in HP3458A_ATTR_LEVEL_TRIGGER_VOLTAGE with the slope "
+  "specified in HP3458A_ATTR_LEVEL_TRIGGER_SLOPE.  When you set this "
+  "attribute to HP3458A_VAL_LINE the DMM triggers when the power line voltage "
+  "crosses zero volts.\n"
+  "\n"
+  "Attribute Value: 1250004"
+
+2 all "Trigger Delay" HP3458A_ATTR_TRIGGER_DELAY ViReal64 gs
+  "Specifies length of time the DMM waits after it receives the trigger and "
+  "before it takes a measurement.  \n"
+  "\n"
+  "Valid Range:  10.0E-6 to 6000.0 seconds\n"
+  "\n"
+  "Attribute Value: 1250005"
+
+2 all "Trigger Slope" HP3458A_ATTR_TRIGGER_SLOPE ViInt32 gs attrTriggerSlopeRangeTable
+  "Specifies the polarity of the external trigger signal.  This attribute "
+  "can only be set to HP3458A_VAL_NEG.\n"
+  "\n"
+  "Attribute Value: 1250334"
+
+2 all "Level Trigger"
+  "Attributes that configures the level trigger.\n"
+
+3 all "Level trigger voltage" HP3458A_ATTR_LEVEL_TRIGGER_VOLTAGE ViReal64 gs
+  "Specifies the Level trigger voltage as a percentage of the present range. "
+  " The valid range for this attribute is -500% to +500% in 5% steps for "
+  "direct-sampling or sub-sampling; or -120% to +120% in 1% steps for DC "
+  "voltage.\n"
+  "\n"
+  "Attribute Value: 1150013"
+
+3 all "Level Trigger Slope" HP3458A_ATTR_LEVEL_TRIGGER_SLOPE ViInt32 gs attrLevelTriggerSlopeRangeTable
+  "Specifies whether to trigger the DMM on a positive or negative slope when "
+  "using Level triggering.\n"
+  "\n"
+  "Attribute Value: 1150012"
+
+3 all "Level trigger coupling " HP3458A_ATTR_LEVEL_TRIGGER_COUPLING ViInt32 gs attrTrigLevelCouplingTable
+  "Specifies the coupling of the signal being sent to the level detection "
+  "circuitry used for the Level trigger source or the Level sample trigger.\n"
+  "\n"
+  "Attribute Value: 1150014"
+
+3 all "Level Filter Enable " HP3458A_ATTR_LEVEL_FILTER_ENABLE ViBoolean gs Boolean_values
+  "Specifies whether to enable the level filter function.  When enabled, the "
+  "level filter function connects a single pole low-pass filter circuit to "
+  "the input of the level-detection circuitry.  The low-pass prevents high "
+  "frequency components from causing false triggers.\n"
+  "\n"
+  "Attribute Value: 1150011"
+
+2 all "External Trigger"
+  "Attributes that configure the external trigger."
+
+3 all "External Out Polarity " HP3458A_ATTR_EXTERNAL_OUT_POLARITY ViInt32 gs attrExtoutPolarityTable
+  "Specifies the polarity (slope) of the Ext Out signal.\n"
+  "\n"
+  "Attribute Value: 1150010"
+
+3 all "External Out Event " HP3458A_ATTR_EXTERNAL_OUT_EVENT ViInt32 gs attrExternalOutputTable
+  "Specifies the event that will generate a signal on the rear panel Ext Out "
+  "connector.  Use the attribute HP3458A_ATTR_EXTERNAL_OUT_POLARITY to "
+  "specify the polarity of the signal.\n"
+  "\n"
+  "Attribute Value: 1150009"
+
+3 all "Trigger Buffer Enable" HP3458A_ATTR_TRIGGER_BUFFER_ENABLE ViBoolean gs Boolean_values
+  "Specifies whether to enable the external trigger buffer which stores "
+  "triggers that occur while the DMM is taking a measurement.  Enabling the "
+  "trigger buffer can correct for a TRIGGER TOO FAST error that can occur "
+  "when using an external trigger source or an external sample trigger.\n"
+  "\n"
+  "Attribute Value: 1150006"
+
+2 all "Sub-Sampling Trigger"
+  "Attributes that configure the  trigger for AC Coupled Sub-Sampling or DC "
+  "Coupled Sub-Sampling measurements."
+
+3 all "Sync source " HP3458A_ATTR_SYNC_SOURCE ViInt32 gs attrSyncSourceRangeTable
+  "For sub-sampling measurement functions, this attribute allows you to "
+  "synchronize bursts to an external signal or to a voltage level on the "
+  "input signal.\n"
+  "\n"
+  "For synchronous AC Volts or AC+DC Volts, this attribute allows you to "
+  "synchronize sampling to an external signal or to a voltage on the input "
+  "signal.  Use the HP3458A_ATTR_SYNC_MODE attribute to specify the "
+  "synchronization mode.\n"
+  "\n"
+  "Attribute Value: 1150015"
+
+3 all "Sync mode " HP3458A_ATTR_SYNC_MODE ViInt32 gs attrSyncModeRangeTable
+  "For synchronous AC Volts and AC+DC Volts, this attribute specifies the "
+  "synchronization mode.  The synchronization mode can prevent the "
+  "measurement method from changing to random should level triggering not "
+  "occur within certain time limits.  Use the HP3458A_ATTR_SYNC_SOURCE "
+  "attribute to specify the synchronization source.\n"
+  "\n"
+  "The time limit is determined by the bandwidth specified in the "
+  "HP3458A_ATTR_AC_MIN_FREQ and the HP3458A_ATTR_AC_MAX_FREQ attributes.\n"
+  "\n"
+  "Attribute Value: 1150016"
+
+3 all "Sweep Interval" HP3458A_ATTR_SWEEP_INTERVAL ViReal64 gs
+  "Specifies the spacing of samples in the reconstructed waveform for "
+  "sub-sampling measurement functions.  This attribute can only be accessed "
+  "when HP3458A_ATTR_FUNCTION is set to HP3458A_VAL_AC_CPL_SUB or "
+  "HP3458A_VAL_DC_CPL_SUB.\n"
+  "\n"
+  "Valid Range: 10.0E-9 to 6000.0 seconds\n"
+  "\n"
+  "Attribute Value: 1150030"
+
+3 all "Sweep Count" HP3458A_ATTR_SWEEP_COUNT ViInt32 gs
+  "Specifies the number of samples taken for sub-sampling measurement "
+  "functions.  This attribute can only be accessed when HP3458A_ATTR_FUNCTION "
+  "is set to HP3458A_VAL_AC_CPL_SUB or HP3458A_VAL_DC_CPL_SUB.\n"
+  "\n"
+  "Valid Range: 1 to 2560\n"
+  "\n"
+  "Notes:\n"
+  "\n"
+  "(1) If you have the Extended Reading Memory option installed, then the "
+  "valid range is then increased to 1 - 18944.\n"
+  "\n"
+  "Attribute Value: 1150029"
+
+1 all "DC  Measurements"
+  "Attributes that configure additional parameters for DC volts or current "
+  "measurements."
+
+2 all "Fixed Input Impedance Enable" HP3458A_ATTR_FIXED_INPUT_Z_ENABLE ViBoolean gs Boolean_values
+  "Enabled or disables fixed input resistance for the DC Volts measurement "
+  "function.\n"
+  "\n"
+  "Attribute Value: 1150003"
+
+1 all "AC Measurements"
+  "Attributes that configure additional parameters for AC volts and AC "
+  "current measurements."
+
+2 all "AC Minimum Frequency" HP3458A_ATTR_AC_MIN_FREQ ViReal64 gs
+  "Specifies the minimum frequency component of the input signal for AC "
+  "measurements. The value of this attribute affects instrument behavior only "
+  "when you set the HP3458A_ATTR_FUNCTION attribute to an AC measurement.\n"
+  "\n"
+  "This parameter affects the DMM only when you set HP3458A_ATTR_FUNCTION to "
+  "AC Volts, AC Current, AC plus DC Volts, AC plus DC Current, Frequency, or "
+  "Period measurement function.\n"
+  "\n"
+  "Valid Ranges:  Depends on selected AC measurement function.\n"
+  "AC Volts (Analog): 10.0 - 2.0E6 Hz\n"
+  "AC Volts (Sync): 1.0 - 10.0E6 Hz\n"
+  "AC Volts (Random): 20.0 - 10.0E6 Hz \n"
+  "AC plus DC Volts (Analog): 10.0 - 2.0E6 Hz\n"
+  "AC plus DC Volts (Sync): 1.0 - 10.0E6 Hz\n"
+  "AC plus DC Volts (Random): 20.0 - 10.0E6 Hz \n"
+  "AC Current: 10.0 - 100.0E3 Hz\n"
+  "AC plus DC Current: 10.0 - 100.0E3 Hz\n"
+  "Frequency: 1.0 - 10.0E6 Hz ** See Notes (1)\n"
+  "Period: 1.0 - 10.0E6 Hz ** See Notes (1)\n"
+  "\n"
+  "Notes:\n"
+  "\n"
+  "(1) For the Frequency and Period measurement functions, the valid range "
+  "maximum depends on the frequency source you are set to.  The frequency "
+  "source is specified by the HP3458A_ATTR_FREQ_SOURCE attribute.  If the "
+  "frequency source is set to AC Current or AC plus DC Current, the valid "
+  "range is reduce to 1.0 to 100.0E3 Hz.\n"
+  "\n"
+  "Attribute Value: 1250006"
+
+2 all "AC Maximum Frequency" HP3458A_ATTR_AC_MAX_FREQ ViReal64 gs
+  "Specifies the maximum frequency component of the input signal for AC "
+  "measurements. The value of this attribute affects instrument behavior only "
+  "when you set the HP3458A_ATTR_FUNCTION attribute to an AC measurement.\n"
+  "    \n"
+  "This parameter affects the DMM only when you set the Measurement Function "
+  "parameter to AC Volts, AC Current, AC plus DC Volts, AC plus DC Current, "
+  "Frequency, or Period measurement function.\n"
+  "\n"
+  "Valid Ranges:  Depends on selected AC measurement function.\n"
+  "AC Volts (Analog): 10.0 - 2.0E6 Hz\n"
+  "AC Volts (Sync): 1.0  - 10.0E6 Hz\n"
+  "AC Volts (Random): 20.0 - 10.0E6 Hz \n"
+  "AC plus DC Volts (Analog): 10.0 - 2.0E6 Hz\n"
+  "AC plus DC Volts (Sync): 1.0 - 10.0E6 Hz\n"
+  "AC plus DC Volts (Random): 20.0 - 10.0E6 Hz \n"
+  "AC Current: 10.0 - 100.0E3 Hz\n"
+  "AC plus DC Current: 10.0 - 100.0E3 Hz\n"
+  "Frequency: 1.0 - 10.0E6 Hz ** See Notes (1)\n"
+  "Period: 1.0 - 10.0E6 Hz ** See Notes (1)\n"
+  "\n"
+  "Notes:\n"
+  "\n"
+  "(1) For the Frequency and Period measurement functions, the valid range "
+  "maximum depends on the frequency source you are set to.  The frequency "
+  "source is specified by the HP3458A_ATTR_FREQ_SOURCE attribute.  If the "
+  "frequency source is set to AC Current or AC plus DC Current, the valid "
+  "range is reduce to 1.0 to 100.0E3 Hz.\n"
+  "\n"
+  "Attribute Value: 1250007"
+
+1 all "Resistance Measurements"
+  "Attributes that configure additional parameters for resistance "
+  "measurements."
+
+2 all "Offset Compensated Ohms Enable" HP3458A_ATTR_OFFSET_COMP_OHMS_ENABLE ViBoolean gs Boolean_values
+  "Specifies whether to enable the offset compensation ohms function.  With "
+  "the offset compensation enabled, the DMM measures the external offset "
+  "voltage (with the ohms current source shut off) before each resistance "
+  "reading and subtracts the offset from the following readings.  This "
+  "prevents the offset voltage from affecting the resistance reading but "
+  "doubles the time required per reading.\n"
+  "\n"
+  "Attribute Value: 1150004"
+
+1 all "Frequency Measurements"
+  "Attributes that configure additional parameters for frequency and period "
+  "measurements."
+
+2 all "Frequency Voltage Range" HP3458A_ATTR_FREQ_VOLTAGE_RANGE ViReal64 gs
+  "The expected maximum value of the input signal for frequency and period "
+  "measurements in volts RMS.\n"
+  "\n"
+  "Attribute Value: 1250101"
+
+2 all "Frequency source " HP3458A_ATTR_FREQ_SOURCE ViInt32 gs attrFsourceTable
+  "Specifies the type of signal to be used as the input signal for frequency "
+  "or period measurement functions.  This attribute affects the DMM's "
+  "functionality only when the HP3458A_ATTR_FUNCTION is set to "
+  "HP3458A_VAL_FREQ or HP3458A_VAL_PERIOD.\n"
+  "\n"
+  "Attribute Value: 1150002"
+
+1 all "Multi-Point Acquisition"
+  "Attributes for acquiring data on multiple triggers and multiple "
+  "measurements per trigger.\n"
+  "    "
+
+2 all "Trigger Count" HP3458A_ATTR_TRIGGER_COUNT ViInt32 gs
+  "Specifies the number of triggers the DMM accepts before it returns to the "
+  "idle state.\n"
+  "    \n"
+  "Valid Range:  1 -\n"
+  "\n"
+  "Attribute Value: 1250304"
+
+2 all "Sample Count" HP3458A_ATTR_SAMPLE_COUNT ViInt32 gs
+  "Specifies the number of measurements the DMM takes each time it receives "
+  "a trigger.\n"
+  "    \n"
+  "    Valid Range:  1 - 16777215\n"
+  "\n"
+  "Attribute Value: 1250301"
+
+2 all "Sample Trigger" HP3458A_ATTR_SAMPLE_TRIGGER ViInt32 gs attrSampleTriggerRangeTable
+  "Specifies the sample trigger source. This attribute affects instrument "
+  "operation only when the HP3458A_ATTR_SAMPLE_COUNT attribute is greater "
+  "than 1.\n"
+  "When the DMM takes a measurement and the HP3458A_ATTR_SAMPLE_COUNT "
+  "attribute is greater than 1, the DMM does not take the next measurement "
+  "until the event you specify with this attribute occurs.\n"
+  "    When you set this attribute to HP3458A_VAL_IMMEDIATE, the DMM does not "
+  "wait for a trigger of any kind between measurements.  When you set this "
+  "attribute to HP3458A_VAL_EXTERNAL, the DMM waits for a trigger on the "
+  "external trigger input before it takes the next measurement.    When you "
+  "set this attribute to HP3458A_VAL_INTERVAL, the DMM waits the length of "
+  "time you specify with the HP3458A_ATTR_SAMPLE_INTERVAL attribute before it "
+  "takes the next measurement.  When you set this attribute to "
+  "HP3458A_VAL_LEVEL the DMM waits for the input voltage to cross the "
+  "specified value in HP3458A_ATTR_LEVEL_TRIGGER_VOLTAGE with the slope "
+  "specified in HP3458A_ATTR_LEVEL_TRIGGER_SLOPE.  When you set this "
+  "attribute to HP3458A_VAL_LINE the DMM triggers when the power line voltage "
+  "crosses zero volts.\n"
+  "\n"
+  "Attribute Value: 1250302"
+
+2 all "Sample Interval" HP3458A_ATTR_SAMPLE_INTERVAL ViReal64 gs
+  "Specifies the interval between samples in seconds. This attribute affects "
+  "instrument operation only when the HP3458A_ATTR_SAMPLE_COUNT attribute is "
+  "greater than 1 and the HP3458A_ATTR_SAMPLE_TRIGGER attribute is set to "
+  "HP3458A_VAL_INTERVAL.  In this case, the DMM waits between measurements "
+  "for the length the time you specify with this attribute.\n"
+  "    \n"
+  "   \n"
+  "    Valid Range:  1e-9 - 6e3 seconds\n"
+  "\n"
+  "Attribute Value: 1250303"
+
+2 all "Meas Complete Destination" HP3458A_ATTR_MEAS_COMPLETE_DEST ViInt32 gs attrMeasCompleteDestRangeTable
+  "After each measurement, the DMM generates a measurement-complete signal.  "
+  "This attributes specifies the destination of the measurement-complete "
+  "signal.  This signal is commonly referred to as Voltmeter Complete.\n"
+  "    \n"
+  "Notes:\n"
+  "\n"
+  "(1) This attribute works by calling the HP3458A_ATTR_EXTERNAL_OUT_EVENT "
+  "attribute.  See that attribute for more information.\n"
+  "\n"
+  "Attribute Value: 1250305"
+
+1 all "Measurement Operation Options"
+  "Attributres that configure additional measurement operations."
+
+2 all "Auto Zero" HP3458A_ATTR_AUTO_ZERO ViInt32 gs attrAutoZeroRangeTable
+  "Specifies the auto-zero mode.  In general, the auto-zero capability of a "
+  "DMM normalizes all measurements based on a Zero Reading.  When "
+  "auto-zeroing is enabled, the DMM internally disconnects the input signal "
+  "and takes a Zero Reading.  The DMM then subtracts the Zero Reading from "
+  "the measurement.  This prevents offset voltages present in the DMM's input "
+  "circuitry from affecting measurement accuracy.\n"
+  "\n"
+  "Notes:\n"
+  "\n"
+  "(1) Auto Zero cannot be disabled for DC current measurements.\n"
+  "\n"
+  "Attribute Value: 1250332"
+
+2 all "Powerline Frequency" HP3458A_ATTR_POWERLINE_FREQ ViReal64 gs
+  "Specifies the powerline frequency in hertz.  This specifies the A/D "
+  "converter's reference frequency.\n"
+  "\n"
+  "Valid Range: 45.0 to 65.0; 360.0 to 440.0 Hz\n"
+  "\n"
+  "Notes:\n"
+  "\n"
+  "(1) You can also pass in the constant value HP3458A_VAL_LINE_FREQ.  This "
+  "value instructs the DMM to measure the line frequency and set the "
+  "reference frequency to the measured value.\n"
+  "\n"
+  "(2) When you pass in a value in the range of 360.0 to 440.0, the DMM "
+  "divides the value by 8.  For example, if you specify 400.0, the DMM sets "
+  "the reference frequency to 400.0/8 = 50.0 Hz.\n"
+  "\n"
+  "Attribute Value: 1250333"
+
+2 all "Ratio Enable" HP3458A_ATTR_RATIO_ENABLE ViBoolean gs Boolean_values
+  "Specifies whether to enable the ratio function.  The ratio function "
+  "instructs the DMM to measure a DC reference voltage applied to the Sense "
+  "terminals and a signal voltage applied to the Input terminals.  The "
+  "reading is then computed as Signal/DC-Reference.\n"
+  "\n"
+  "Attribute Value: 1150005"
+
+2 all "Math Operations"
+  "Additional attributes that configure the math capabilities of the DMM.\n"
+
+3 all "Real-Time Math Operation A" HP3458A_ATTR_REAL_TIME_MATH_A ViInt32 gs attrMathTable
+  "Specifies the first real time math operation.  The FILTER, RMS, STAT, or "
+  "PFAIL math operations are performed on all subsequent readings.  However, "
+  "whenever the multimeter's configuration is changed, the previous math "
+  "results are erased and the operation starts over on the new readings.  All "
+  "other math operations stays enabled until you disable or change math "
+  "operation, or enable post-process math operations.\n"
+  "\n"
+  "When two real-time math operations are enabled, Math A is performed on the "
+  "reading first.  Next Math B is performed on the result of Math A.\n"
+  "\n"
+  "Attribute Value: 1150017"
+
+3 all "Real-Time Math Operation B" HP3458A_ATTR_REAL_TIME_MATH_B ViInt32 gs attrMathTable
+  "Specifies the second real time math operation.  The FILTER, RMS, STAT, or "
+  "PFAIL math operations are performed on all subsequent readings.  However, "
+  "whenever the multimeter's configuration is changed, the previous math "
+  "results are erased and the operation starts over on the new readings.  All "
+  "other math operations stays enabled until you disable or change math "
+  "operation, or enable post-process math operations.\n"
+  "\n"
+  "When two real-time math operations are enabled, Math A is performed on the "
+  "reading first.  Next Math B is performed on the result of Math A.\n"
+  "\n"
+  "Attribute Value: 1150018"
+
+3 all "Post-Process Math Operation A" HP3458A_ATTR_POST_PROCESS_MATH_A ViInt32 gs attrMathTable
+  "Specifies the first post process math operation.  Any enabled "
+  "post-process math operations except STAT and PFAIL are performed on each "
+  "reading as it is moved from reading memory to the display or the output "
+  "buffer.  The readings in memory are not altered by any post-process math "
+  "operations.  The STAT and PFAIL post-process operations are performed "
+  "using the readings in memory immediately after being enabled.  It is "
+  "mandatory that you have readings available in memory before enabling the "
+  "STAT or PFAIL post-process operation.\n"
+  "\n"
+  "An enabled post-process math operation stays enabled until you disable or "
+  "change math operation, or enable real-time math operations.\n"
+  "\n"
+  "When two post-process math operations are enabled, Math A is performed on "
+  "the reading first.  Next Math B is performed on the result of Math A.\n"
+  "\n"
+  "Attribute Value: 1150019"
+
+3 all "Post-Process Math Operation B" HP3458A_ATTR_POST_PROCESS_MATH_B ViInt32 gs attrMathTable
+  "Specifies the second post process math operation.  Any enabled "
+  "post-process math operations except STAT and PFAIL are performed on each "
+  "reading as it is moved from reading memory to the display or the output "
+  "buffer.  The readings in memory are not altered by any post-process math "
+  "operations.  The STAT and PFAIL post-process operations are performed "
+  "using the readings in memory immediately after being enabled.  It is "
+  "mandatory that you have readings available in memory before enabling the "
+  "STAT or PFAIL post-process operation.\n"
+  "\n"
+  "An enabled post-process math operation stays enabled until you disable or "
+  "change math operation, or enable real-time math operations.\n"
+  "\n"
+  "When two post-process math operations are enabled, Math A is performed on "
+  "the reading first.  Next Math B is performed on the result of Math A.\n"
+  "\n"
+  "Attribute Value: 1150020"
+
+3 all "Math Register DEGREE" HP3458A_ATTR_MATH_REG_DEGREE ViReal64 gs
+  "Specifies the time constant for FILTER and RMS math operations.\n"
+  "\n"
+  "Valid Range: 0 to 2147483644\n"
+  "\n"
+  "Attribute Value: 1150021"
+
+3 all "Math Register MAX" HP3458A_ATTR_MATH_REG_MAX ViReal64 gs
+  "The upper limit for PFAIL math operations.\n"
+  "\n"
+  "Valid Range: -1.0E9 to 1.0E9\n"
+  "\n"
+  "Attribute Value: 1150022"
+
+3 all "Math Register MIN" HP3458A_ATTR_MATH_REG_MIN ViReal64 gs
+  "The lower limit for PFAIL math operations.\n"
+  "\n"
+  "Valid Range: -1.0E9 to 1.0E9\n"
+  "\n"
+  "Attribute Value: 1150023"
+
+3 all "Math Register OFFSET" HP3458A_ATTR_MATH_REG_OFFSET ViReal64 gs
+  "The subtrahend for NULL and SCALE math operations.\n"
+  "\n"
+  "Valid Range: -1.0E9 to 1.0E9\n"
+  "\n"
+  "Attribute Value: 1150024"
+
+3 all "Math Register PERC" HP3458A_ATTR_MATH_REG_PERCENT ViReal64 gs
+  "The percent value for the PERC math operation.\n"
+  "\n"
+  "Valid Range: -1.0E9 to 1.0E9\n"
+  "\n"
+  "Attribute Value: 1150025"
+
+3 all "Math Register REF" HP3458A_ATTR_MATH_REG_DB_REF ViReal64 gs
+  "Reference value for the DB math operation.\n"
+  "\n"
+  "Valid Range: -1.0E9 to 1.0E9\n"
+  "\n"
+  "Attribute Value: 1150026"
+
+3 all "Math Register RES" HP3458A_ATTR_MATH_REG_DBM_REF ViReal64 gs
+  "The reference impedance for the DBM math operation.\n"
+  "\n"
+  "Valid Range: -1.0E9 to 1.0E9\n"
+  "\n"
+  "Attribute Value: 1150027"
+
+3 all "Math SCALE register" HP3458A_ATTR_MATH_REG_SCALE ViReal64 gs
+  "The divisor in the SCALE math operation.\n"
+  "\n"
+  "Valid Range: -1.0E9 to 1.0E9\n"
+  "\n"
+  "Attribute Value: 1150028"
+
+1 all "Configuration Information"
+  "Attributes that return information about the current state of the "
+  "instrument."
+
+2 all "Auto Range Value" HP3458A_ATTR_AUTO_RANGE_VALUE ViReal64 g
+  "Always returns the actual range the DMM is currently using, even when the "
+  "DMM is auto-ranging.\n"
+  "\n"
+  "Attribute Value: 1250331"
+
+2 all "Aperture Time" HP3458A_ATTR_APERTURE_TIME ViReal64 gs
+  "Returns the measurement aperture time for the current configuration.  The "
+  "units for this attribute are either seconds or powerline cycles (PLCs) and "
+  "are determined by the value of the HP3458A_ATTR_APERTURE_TIME_UNITS "
+  "attribute.\n"
+  "\n"
+  "Attribute Value: 1250321"
+
+2 all "Aperture Time Units" HP3458A_ATTR_APERTURE_TIME_UNITS ViInt32 g
+  "Returns the units for the attribute HP3458A_ATTR_APERTURE_TIME.  Possible "
+  "values are the following:\n"
+  "\n"
+  "Defined Values:\n"
+  "HP3458A_VAL_POWER_LINE_CYCLES (1) - The units for the "
+  "HP3458A_ATTR_APERTURE_TIME attribute are powerline cycles.\n"
+  "\n"
+  "Attribute Value: 1250322"
+
+1 all "Miscellaneous Attributes"
+  "Additional Attributes."
+
+2 all "ID Query Response" HP3458A_ATTR_ID_QUERY_RESPONSE ViString g
+  "Returns the ID Query response string.  The instrument driver gets the "
+  "value of this attribute when you pass VI_TRUE for the ID Query parameter "
+  "to the hp3458a_init or hp3458a_InitWithOptions function.\n"
+  "\n"
+  "Attribute Value: 1150001"
+
+2 all "Beep Mode" HP3458A_ATTR_BEEP_MODE ViInt32 gs attrBeepAttributesTable
+  "Specifies the mode of the DMM's speaker.\n"
+  "\n"
+  "Attribute Value: 1150008"
+
+2 all "Display Enable" HP3458A_ATTR_DISPLAY_ENABLE ViBoolean gs Boolean_values
+  "Specifies whether to enable the DMM's display.  Disabling the display "
+  "increases measurement speed.\n"
+  "\n"
+  "Attribute Value: 1150007"
+
+2 all "Hidden Attributes (not user-viewable)"
+  "    "
+
+3 all "OPC Timeout" HP3458A_ATTR_OPC_TIMEOUT ViInt32 hidden
+  ""
+
+3 all "hp3458a_ATTR_MAX_NUM_READINGS" HP3458A_ATTR_MAX_NUM_READINGS ViInt32 hidden
+  ""
+
+3 all "HP3458A_ATTR_RELATIVE_RESOLUTION" HP3458A_ATTR_RELATIVE_RESOLUTION ViReal64 hidden attrRelativeResolutionRangeTable
+  ""
+

@@ -1,0 +1,194 @@
+This is a report of the test results run on the HP 3458A IVI 
+Instrument Driver using the Specific Driver Test 
+(A.k.a. Z-Test) version 2.03.
+
+
+Testing Behavior
+Class: IVIDMM
+Specific Instrument: hp3458a
+Module Path: c:\VXIpnp\WIN95\bin\hp3458a_32.dll
+Test Date: 06-10-1999, 10:15:28
+
+No class defined attributes are missing or unsupported.
+
+All attributes have correct names.
+
+All attributes have correct types.
+
+
+**************************************************************
+Because we are not doing any I/O to the instrument, we can be 
+sure that no I/O errors will occur.
+**************************************************************
+WARNING: HP3458A_ATTR_TRIGGER_COUNT has the following 
+extraneous flags:
+
+	IVI_VAL_DONT_CHECK_STATUS
+
+**************************************************************
+This is not an error. Every time a new reading is taken, this
+value could potentially change. If we take a new reading, and
+we have this value cached, the cached value will be invalid. 
+Because no explicit I/O is done in the callbacks, they can be 
+called during simulation. 
+**************************************************************
+WARNING: HP3458A_ATTR_MEAS_COMPLETE_DEST has the following 
+extraneous flags:
+
+	IVI_VAL_NEVER_CACHE
+	IVI_VAL_USE_CALLBACKS_FOR_SIMULATION
+
+**************************************************************
+In this instrument, Aperture Time can be set by the user.
+**************************************************************
+WARNING: HP3458A_ATTR_APERTURE_TIME has the following missing 
+flags:
+
+	IVI_VAL_NOT_USER_WRITABLE
+
+**************************************************************
+Because we are not doing any I/O to the instrument, we can be 
+sure that no I/O errors will occur.
+**************************************************************
+WARNING: HP3458A_ATTR_APERTURE_TIME_UNITS has the following 
+extraneous flags:
+
+	IVI_VAL_DONT_CHECK_STATUS
+
+**************************************************************
+The instrument always coerces the value when you pass a value
+within a specified range.
+**************************************************************
+WARNING: HP3458A_ATTR_POWERLINE_FREQ has the following 
+extraneous flags:
+
+	IVI_VAL_COERCEABLE_ONLY_BY_INSTR
+
+**************************************************************
+The Aperture Time in this instrument can be set by the user. 
+This is not an error.
+**************************************************************
+ERROR: HP3458A_ATTR_APERTURE_TIME is a read-only attribute 
+in the class driver, but not in the hp3458a driver.
+
+**************************************************************
+This is not an error. The IviDmmDeviceInfo Extension Group is
+optional.
+**************************************************************
+WARNING: The hp3458a driver does not support the following 
+IviDmm groups: 
+
+	IviDmmDeviceInfo
+
+**************************************************************
+The driver only supports one type of trigger arming: the SGL, 
+therefore, it cannot do software triggering.
+Calculate Accuracy function was removed because there were too
+many factors that could not have been taken into account, and 
+the results would have been extremely inaccurate.
+**************************************************************
+WARNING: The hp3458a driver does not implement the following 
+functions: 
+
+	hp3458a_SendSWTrigger
+	hp3458a_CalculateAccuracy
+
+Testing Compliance
+Class: IVIDMM
+Specific Instrument: hp3458a
+Module Path: c:\VXIpnp\WIN95\bin\hp3458a_32.dll
+Test Date: 06-10-1999, 10:15:28
+
+The driver is compliant with the DMM fundamental group.
+
+The driver is compliant with the DMM MultiPoint group.
+
+**************************************************************
+This extension group is optional.
+**************************************************************
+WARNING: The driver is not compliant with the DMM DeviceInfo 
+group because:
+
+	The following DMM DeviceInfo functions are missing:
+
+		hp3458a_CalculateAccuracy
+
+Testing Structure
+Specific Instrument: hp3458a
+Source Code File Path: c:\Program Files\National 
+Instruments\cvi\instr\hp3458a.c
+Test Date: 06-10-1999, 10:15:28
+
+**************************************************************
+The following are not errors because they are constants which 
+can be selected by the user for the maxTime parameter in the 
+Measure, Read, and Fetch functions.
+**************************************************************
+WARNING: The following constants defined in the header file 
+are not used in the source file:
+
+	HP3458A_VAL_MAX_TIME_INFINITE
+	HP3458A_VAL_MAX_TIME_IMMEDIATE
+
+**************************************************************
+These constants are ESR bits and have been defined to be 
+consistent with the instrument.
+**************************************************************
+WARNING: The following constants defined in the source file 
+are not used in the source file:
+
+	IEEE_488_2_QUERY_ERROR_BIT
+	IEEE_488_2_DEVICE_DEPENDENT_ERROR_BIT
+	IEEE_488_2_EXECUTION_ERROR_BIT
+	IEEE_488_2_COMMAND_ERROR_BIT
+
+**************************************************************
+The following is not an error because most of these Attributes 
+do not have write callbacks. Only the Boolean Attributes have 
+write callbacks, but do not need range checking since they can 
+only be one of 2 values.
+**************************************************************
+WARNING: The following Boolean, Hidden, or Read-Only 
+Attributes do not implement range checking by any method:
+
+	HP3458A_ATTR_APERTURE_TIME_UNITS
+	HP3458A_ATTR_AUTO_RANGE_VALUE
+	HP3458A_ATTR_ID_QUERY_RESPONSE
+	HP3458A_ATTR_FIXED_INPUT_Z_ENABLE
+	HP3458A_ATTR_OFFSET_COMP_OHMS_ENABLE
+	HP3458A_ATTR_RATIO_ENABLE
+	HP3458A_ATTR_TRIGGER_BUFFER_ENABLE
+	HP3458A_ATTR_DISPLAY_ENABLE
+	HP3458A_ATTR_LEVEL_FILTER_ENABLE
+	HP3458A_ATTR_OPC_TIMEOUT
+	HP3458A_ATTR_MAX_NUM_READINGS
+
+Testing FP File
+Specific Instrument: hp3458a
+Source Code Module Path: c:\VXIpnp\WIN95\bin\hp3458a_32.dll
+Test performed on: 06-10-1999, 10:15:33
+
+**************************************************************
+This is not an error. For simplicity, the macros have been
+listed as "0" - "127" as opposed to listing all of them
+individually.
+**************************************************************
+ERROR: In the RecallState function panel:
+
+	The following macros referenced in the State Name 
+control help text are not defined in the header file:
+
+		_
+
+
+**************************************************************
+This is not an error. For simplicity, the macros have been
+listed as "0" - "127" as opposed to listing all of them
+individually.
+**************************************************************
+ERROR: In the DeleteState function panel:
+
+	The following macros referenced in the State Name 
+control help text are not defined in the header file:
+
+		_

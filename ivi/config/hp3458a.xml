@@ -1,0 +1,70 @@
+<IviConfigStore xmlns:dt="urn:schemas-microsoft-com:datatypes">
+	<Name>IVI Configuration Server</Name>
+	<Description>The IVI Configuration Server allows access to and modification of an IVI configuration store</Description>
+	<Vendor>IVI Foundation, Inc</Vendor>
+	<Revision>1.7.0.12115</Revision>
+	<SpecificationMajorVersion>1</SpecificationMajorVersion>
+	<SpecificationMinorVersion>7</SpecificationMinorVersion>
+	<MasterLocation>C:\ProgramData\IVI Foundation\IVI\IviConfigurationStore.xml</MasterLocation>
+	<ProcessDefaultLocation>D:\Perforce\Perforce\InstrumentDriver\Drivers\IVI\Certified\DMM\hp3458a\dev\config\hp3458a.xml</ProcessDefaultLocation>
+	<ActualLocation>D:\Perforce\Perforce\InstrumentDriver\Drivers\IVI\Certified\DMM\hp3458a\dev\config\hp3458a.xml</ActualLocation>
+	<PublishedAPIs>
+		<IviPublishedAPI id="p1">
+			<Name>IviDmm</Name>
+			<MajorVersion>3</MajorVersion>
+			<MinorVersion>0</MinorVersion>
+			<Type>IVI-C</Type>
+		</IviPublishedAPI>
+		<IviPublishedAPI id="p2">
+			<Name>IviDriver</Name>
+			<MajorVersion>1</MajorVersion>
+			<MinorVersion>0</MinorVersion>
+			<Type>IVI-C</Type>
+		</IviPublishedAPI>
+	</PublishedAPIs>
+	<SoftwareModules>
+		<IviSoftwareModule id="p3">
+			<Name>hp3458a</Name>
+			<Description>HP 3458A Digital Multimeter</Description>
+			<DataComponents/>
+			<ModulePath>hp3458a_32.dll</ModulePath>
+			<Prefix>hp3458a</Prefix>
+			<ProgID/>
+			<SupportedInstrumentModels>3458A</SupportedInstrumentModels>
+			<PhysicalNames>
+				<IviPhysicalName id="p4">
+					<Name>1</Name>
+					<RCName>Channel</RCName>
+					<PhysicalNames/>
+					<PhysicalRanges/>
+				</IviPhysicalName>
+			</PhysicalNames>
+			<PublishedAPIs>
+				<IviPublishedAPI idref="p1"/>
+				<IviPublishedAPI idref="p2"/>
+			</PublishedAPIs>
+			<AssemblyQualifiedClassName/>
+			<ModulePath64>hp3458a_64.dll</ModulePath64>
+		</IviSoftwareModule>
+	</SoftwareModules>
+	<HardwareAssets/>
+	<DriverSessions>
+		<IviDriverSession id="p5">
+			<Name>hp3458a</Name>
+			<Description>HP 3458A Digital Multimeter</Description>
+			<DataComponents/>
+			<IviSoftwareModuleRef idref="p3"/>
+			<VirtualNames/>
+			<SoftwareModuleName>hp3458a</SoftwareModuleName>
+			<Cache>1</Cache>
+			<DriverSetup/>
+			<InterchangeCheck>0</InterchangeCheck>
+			<QueryInstrStatus>0</QueryInstrStatus>
+			<RangeCheck>1</RangeCheck>
+			<RecordCoercions>0</RecordCoercions>
+			<Simulate>1</Simulate>
+		</IviDriverSession>
+	</DriverSessions>
+	<Sessions/>
+	<LogicalNames/>
+</IviConfigStore>

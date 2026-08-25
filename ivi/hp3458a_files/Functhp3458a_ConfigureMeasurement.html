@@ -1,0 +1,292 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+    <link rel="stylesheet" href="htmlhelp.css" type="text/css">
+    <title>hp3458a_ConfigureMeasurement</title>
+  </head>
+  <body>
+    <h1>hp3458a_ConfigureMeasurement</h1>
+    <p class="syntax">
+      ViStatus hp3458a_ConfigureMeasurement (ViSession instrumentHandle,
+                                       ViInt32 measurementFunction,
+                                       ViReal64 range,
+                                       ViReal64 resolution_absolute);
+    </p>
+    <h2 class="purpose">Purpose</h2>
+    <p class="body">
+    This function configures the common attributes of the DMM.&nbsp;&nbsp;These attributes include the measurement function, maximum range, and the absolute resolution.
+    </p>
+    <h2>Parameters</h2>
+    <table class="borderless" summary="Parameter help">
+      <tr>
+        <td valign="top"><em class="label">Input</em></td>
+      </tr>
+      <tr>
+        <td class="tablehead">Name</td>
+        <td class="tablehead">Type</td>
+        <td class="tablehead">Description</td>
+      </tr>
+      <tr>
+        <td class="paramName">instrumentHandle</td>
+        <td class="paramDataType">ViSession</td>
+        <td>
+    The ViSession handle that you obtain from the hp3458a_init or hp3458a_InitWithOptions function.&nbsp;&nbsp;The handle identifies a particular instrument session.
+    <br/>
+    Default Value:&nbsp;&nbsp;None
+        </td>
+      </tr>
+      <tr>
+        <td class="paramName">measurementFunction</td>
+        <td class="paramDataType">ViInt32</td>
+        <td>
+    Pass the measurement function you want the DMM to perform.&nbsp;&nbsp;The driver sets the HP3458A_ATTR_FUNCTION attribute to this value.
+    <br/>
+    Valid Values:
+    <br/>
+    HP3458A_VAL_DC_VOLTS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DC Volts
+    <br/>
+    HP3458A_VAL_AC_VOLTS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- AC Volts (Analog)
+    <br/>
+    HP3458A_VAL_DC_CURRENT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DC Current
+    <br/>
+    HP3458A_VAL_AC_CURRENT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- AC Current
+    <br/>
+    HP3458A_VAL_2_WIRE_RES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 2-Wire Resistance
+    <br/>
+    HP3458A_VAL_4_WIRE_RES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 4-Wire Resistance
+    <br/>
+    HP3458A_VAL_AC_PLUS_DC_VOLTS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- AC plus DC Volts (Analog)
+    <br/>
+    HP3458A_VAL_AC_PLUS_DC_CURRENT&nbsp;&nbsp;&nbsp;&nbsp;- AC plus DC Current
+    <br/>
+    HP3458A_VAL_FREQ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Frequency
+    <br/>
+    HP3458A_VAL_PERIOD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Period
+    <br/>
+    HP3458A_VAL_AC_VOLTS_RNDM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- AC Volts (Random)
+    <br/>
+    HP3458A_VAL_AC_VOLTS_SYNC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- AC Volts (Sync) HP3458A_VAL_AC_PLUS_DC_VOLTS_RNDM - AC plus DC Volts (Random)
+    <br/>
+    HP3458A_VAL_AC_PLUS_DC_VOLTS_SYNC - AC plus DC Volts (Sync)
+    <br/>
+    HP3458A_VAL_AC_CPL_DIRECT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- AC Coupled Direct-Sampling
+    <br/>
+    HP3458A_VAL_DC_CPL_DIRECT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DC Coupled Direct-Sampling
+    <br/>
+    HP3458A_VAL_AC_CPL_SUB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- AC Coupled Sub-Sampling
+    <br/>
+    HP3458A_VAL_DC_CPL_SUB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- DC Coupled Sub-Sampling
+    <br/>
+    Default Value: HP3458A_VAL_DC_VOLTS
+    <br/>
+    Notes:
+    <br/>
+    (1) The AC Volts and AC plus DC Volts measurement functions have 3 types of RMS conversion technique: analog, random sampling, or synchronous sampling.&nbsp;&nbsp;Analog is the most common used.
+    <br/>
+    (2) For the Frequency and Period measurement functions, use the HP3458A_ATTR_FREQ_SOURCE attribute to specify the type of signal to be used as the input signal.
+    <br/>
+    (3) The AC Coupled Direct-Sampling and AC Coupled Sub-Sampling measurement functions measure only the AC component of the input waveform.
+    <br/>
+    (4) The DC Coupled Direct-Sampling and DC Coupled Sub-Sampling measurement functions measure the combined AC and DC components of the input waveform.
+    <br/>
+    (5) The AC Coupled Sub-Sampling and DC Coupled Sub-Sampling measurement functions use a completely different trigger model from the other measurement functions.&nbsp;&nbsp;Use the function hp3458a_ConfigureSubSamplingTrigger to configure the trigger when you are in the AC Coupled Sub-Sampling or DC Coupled Sub-Sampling measurement functions.
+        </td>
+      </tr>
+      <tr>
+        <td class="paramName">range</td>
+        <td class="paramDataType">ViReal64</td>
+        <td>
+    Pass the measurement range you want to use.&nbsp;&nbsp;The driver sets the HP3458A_ATTR_RANGE attribute to this value.&nbsp;&nbsp;
+    <br/>
+    Use positive values to represent the absolute value of the maximum expected measurement.&nbsp;&nbsp;The value must be in units appropriate for the Measurement Function.&nbsp;&nbsp;For example, when you set the Measurement Function to HP3458A_VAL_DC_VOLTS, you must specify the Range in volts.&nbsp;&nbsp;Setting this parameter to 10.0 configures the DMM to measure DC voltages from -10.0 to +10.0 volts.
+    <br/>
+    The driver reserves special negative values for controlling the DMM's auto-ranging capability.
+    <br/>
+    Defined Values:
+    <br/>
+    HP3458A_VAL_AUTO_RANGE_ONCE - Auto-range Once
+    <br/>
+    HP3458A_VAL_AUTO_RANGE_OFF&nbsp;&nbsp;- Auto-range Off
+    <br/>
+    HP3458A_VAL_AUTO_RANGE_ON&nbsp;&nbsp;&nbsp;- Auto-range On
+    <br/>
+    Valid Manual Range:&nbsp;&nbsp;The valid manual range depends on the value you pass for the Measurement Function parameter as shown below
+    <br/>
+    DC Volts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.1 to 1000.0 volts
+    <br/>
+    AC Volts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    DC Current&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.0000001 to 1.0 amperes
+    <br/>
+    AC Current&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.0001 to 1.0 amperes
+    <br/>
+    2-Wire Resistance&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 10.0 to 1.0E9 ohms
+    <br/>
+    4-Wire Resistance&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 10.0 to 1.0E9 ohms
+    <br/>
+    AC plus DC Volts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    AC plus DC Current&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.0001 to 1.0 amperes
+    <br/>
+    Frequency&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- ** See Notes (1) below
+    <br/>
+    Period&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- ** See Notes (1) below
+    <br/>
+    AC Volts (Random)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    AC Volts (Sync)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    AC plus DC Volts (Random)&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    AC plus DC Volts (Sync)&nbsp;&nbsp;&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    AC Coupled Direct-Sampling - 0.01 to 1000.0 volts
+    <br/>
+    DC Coupled Direct-Sampling - 0.01 to 1000.0 volts
+    <br/>
+    AC Coupled Sub-Sampling&nbsp;&nbsp;&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    DC Coupled Sub-Sampling&nbsp;&nbsp;&nbsp;&nbsp;- 0.01 to 1000.0 volts
+    <br/>
+    Default Value: HP3458A_VAL_AUTO_RANGE_ON
+    <br/>
+    Notes:
+    <br/>
+    (1) The value you pass in is coerced to the lowest multiple of 10 value that can handle the specified value.&nbsp;&nbsp;For example if you pass in the value 15.0, it is coerced to 100.0.
+    <br/>
+    (2) For the Frequency and Period measurement functions, this attribute determines the voltage or current threshold.&nbsp;&nbsp;The valid manual range depends on the frequency source you are set to.&nbsp;&nbsp;The frequency source is specified by the HP3458A_ATTR_FREQ_SOURCE attribute.&nbsp;&nbsp;For example, if the frequency source is set to AC Volts, the valid manual range is the same as the AC Volts measurement function's.
+    <br/>
+    (3) The AC Coupled Direct-Sampling, DC Coupled Direct-Sampling, AC Coupled Sub-Sampling, and DC Coupled Sub-Sampling measurement functions do not support HP3458A_VAL_AUTO_RANGE_ONCE, HP3458A_VAL_AUTO_RANGE_OFF, or HP3458A_VAL_AUTO_RANGE_ON.
+    <br/>
+    (4) Setting this parameter to HP3458A_VAL_AUTO_RANGE_ONCE configures the DMM to auto-range once, turn auto-range off, and then remain at the current maximum range.
+    <br/>
+    (5) Setting this parameter to HP3458A_VAL_AUTO_RANGE_OFF configures the DMM to stop auto-ranging and keep the range fixed at the current maximum range.&nbsp;&nbsp;
+        </td>
+      </tr>
+      <tr>
+        <td class="paramName">resolution_absolute</td>
+        <td class="paramDataType">ViReal64</td>
+        <td>
+    Pass your desired measurement resolution in absolute units. The driver sets the HP3458A_ATTR_RESOLUTION_ABSOLUTE attribute to this value.
+    <br/>
+    Setting this parameter to lower values increases the measurement accuracy.&nbsp;&nbsp;Setting this parameter to higher values increases the measurement speed.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <br/>
+    Valid Range:
+    <br/>
+    The valid range depends on the current measurement function and the current measurement range that you select with the HP3458A_ATTR_FUNCTION and the HP3458A_ATTR_RANGE attributes. The table below shows the minimum and maximum resolution values for each measurement type. The minimum resolution values are based on the maximum possible range for that measurement function. The maximum resolution values are based on the minimum possible range.
+    <br/>
+    ---------------------------------------------------------------
+    <br/>
+    |&nbsp;&nbsp;&nbsp;&nbsp;Function&nbsp;&nbsp;&nbsp;&nbsp;| Min Resolution|&nbsp;&nbsp;Max Resolution&nbsp;&nbsp;&nbsp;| Unit&nbsp;&nbsp;&nbsp;|
+    <br/>
+    ---------------------------------------------------------------
+    <br/>
+    | AC+DC Volts&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+    <br/>
+    | DC Volts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| volts&nbsp;&nbsp;|
+    <br/>
+    | AC Volts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;1.0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;10.0E-9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| volts&nbsp;&nbsp;|
+    <br/>
+    | DC Current&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;0.001&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;1.0E-12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| amps&nbsp;&nbsp;&nbsp;|
+    <br/>
+    | AC Current&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;0.01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;100.0E-12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| amps&nbsp;&nbsp;&nbsp;|
+    <br/>
+    | 2-Wire Res&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;1000000&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;10.0E-6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| ohms&nbsp;&nbsp;&nbsp;|
+    <br/>
+    | 4-Wire Res&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;1000000&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;0.01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| ohms&nbsp;&nbsp;&nbsp;|
+    <br/>
+    -------------------------------------------------------------
+    <br/>
+    Default Value: 0.0001 Volts
+    <br/>
+    Notes:
+    <br/>
+    (1) Direct, random, sync, and sub-sampling DC and AC measurements have the same valid resolution as the corresponding AC or DC resolution given in the above table.
+    <br/>
+    (2) This parameter is ignored if the 'Range' parameter is set to HP3458A_VAL_AUTO_RANGE_ON.
+        </td>
+      </tr>
+    </table>
+    <h2>Return Value</h2>
+    <table class="borderless" summary="Return value help">
+      <tr>
+        <td class="tablehead">Name</td>
+        <td class="tablehead">Type</td>
+        <td class="tablehead">Description</td>
+      </tr>
+      <tr>
+        <td class="paramName">status</td>
+        <td class="paramDataType">ViStatus</td>
+        <td>
+    Returns the status code of this operation.&nbsp;&nbsp;The status code&nbsp;&nbsp;either indicates success or describes an error or warning condition.&nbsp;&nbsp;You examine the status code from each call to an instrument driver function to determine if an error occurred.
+    <br/>
+    To obtain a text description of the status code, call the hp3458a_error_message function.&nbsp;&nbsp;To obtain additional information about the error condition, call the hp3458a_GetError function.&nbsp;&nbsp;To clear the error information from the driver, call the hp3458a_ClearError function.
+    <br/>
+    The general meaning of the status code is as follows:
+    <br/>
+    Value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Meaning
+    <br/>
+    -------------------------------
+    <br/>
+    0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Success
+    <br/>
+    Positive Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Warnings
+    <br/>
+    Negative Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Errors
+    <br/>
+    This driver defines the following status codes:
+    <br/>
+    Status&nbsp;&nbsp;&nbsp;&nbsp;Description
+    <br/>
+    -------------------------------------------------
+    <br/>
+    WARNINGS:
+    <br/>
+    /*=CHANGE:===================================================*
+    <br/>
+    Insert Instrument-defined warning codes here.
+    <br/>
+    *================================================END=CHANGE=*/
+    <br/>
+    ERRORS:
+    <br/>
+    /*=CHANGE:===================================================*
+    <br/>
+    Insert Instrument-defined error codes here.
+    <br/>
+    *================================================END=CHANGE=*/
+    <br/>
+    This instrument driver also returns errors and warnings defined by other sources.&nbsp;&nbsp;The following table defines the ranges of additional status codes that this driver can return.&nbsp;&nbsp;The table lists the different include files that contain the defined constants for the particular status codes:
+    <br/>
+    Numeric Range (in Hex)&nbsp;&nbsp;&nbsp;Status Code Types&nbsp;&nbsp;&nbsp;&nbsp;
+    <br/>
+    -------------------------------------------------
+    <br/>
+    3FFA2000 to 3FFA3FFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IviDmm&nbsp;&nbsp;Warnings
+    <br/>
+    3FFA0000 to 3FFA1FFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IVI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Warnings
+    <br/>
+    3FFF0000 to 3FFFFFFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VISA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Warnings
+    <br/>
+    3FFC0000 to 3FFCFFFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VXIPnP&nbsp;&nbsp;&nbsp;Driver Warnings
+    <br/>
+    BFFA2000 to BFFA3FFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IviDmm Errors
+    <br/>
+    BFFA0000 to BFFA1FFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IVI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Errors
+    <br/>
+    BFFF0000 to BFFFFFFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VISA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Errors
+    <br/>
+    BFFC0000 to BFFCFFFF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VXIPnP Driver Errors
+        </td>
+      </tr>
+    </table>
+    <h2>References</h2>
+    <p class="body">
+      <a href="ClassConfiguration.html">Configuration</a><br/>
+      <a href="HP%203458A%20Digital%20Multimeter.html">HP 3458A Digital Multimeter</a><br/>
+      <a href="Alphabetical%20Function%20Index.html">Alphabetical Function Index</a><br/>
+      <a href="Hierarchical%20Function%20Index.html">Hierarchical Function Index</a><br/>
+    </p>
+  </body>
+</html>
