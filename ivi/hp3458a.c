@@ -68,6 +68,7 @@
  *		12/2015   - [JP] Fix CAR#562863 - Fixed issue with error generated with
  *						 attribute HP3458A_ATTR_INSTRUMENT_FIRMWARE_REVISION and 
  *						 increased VI_ATTR_TMO_VALUE to 10000
+ // This is to test.
  *****************************************************************************/
 
 #include <string.h>
